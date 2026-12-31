@@ -1,0 +1,84 @@
+{
+  "brand": "Still Counting 香港版",
+  "networks": [
+    {
+      "name": "still_counting_hk",
+      "front_man": "still_counting_hk_desk",
+      "hocon": "./still_counting_hk.network.json",
+      "description": "Ask where to park in Hong Kong. Each live number is checked before anybody drives there.",
+      "tags": [
+        "parking",
+        "open-data",
+        "hong-kong",
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "我架客貨車高兩米，三點去觀塘，之後五點去沙田，唔想行多過五分鐘",
+        "威爾斯親王醫院附近有冇位？車高2.1米",
+        "泓富廣場的數字由幾時開始不變？",
+        "My van is 2.1 m high. Causeway Bay at 2 pm, then Kowloon Bay at 4 pm.",
+        "可以幫我訂位嗎？"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This network asks no other website."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "still_counting_hk",
+    "front_man": "still_counting_hk_desk",
+    "available": false,
+    "reason": "This is a static site. A public MCP address would need a server."
+  },
+  "theme": {
+    "primary": "#0a7341"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "still_counting_hk",
+        "front_man": "still_counting_hk_desk",
+        "aliases": [
+          "still_counting_hk",
+          "still_counting_hk_desk"
+        ],
+        "url": "still_counting_hk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_place",
+      "plan_stops",
+      "choose_car_park",
+      "look_back",
+      "get_page_state",
+      "check_place_nearby"
+    ]
+  }
+}

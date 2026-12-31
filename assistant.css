@@ -1,0 +1,81 @@
+/* The assistant. The runtime brings its own layout; this file sets its colours, raises every text to at least 14 px and styles the
+   number check. The colours come from styles.css. Taken over from the Singapore version and made shorter. */
+.assistant-note { margin-top: 8px; font-size: 15px; line-height: 1.5; }
+.assistant-note ul { margin-top: 6px; padding-left: 1.15em; }
+.assistant summary { min-height: 32px; cursor: pointer; font-weight: 600; }
+#agent-app { margin-top: 12px; }
+
+#agent-app {
+  --ns-font: var(--font-text);
+  --ns-bg: #ffffff;
+  --ns-fg: #1d1f22;
+  --ns-primary: var(--go);
+  --ns-accent: var(--asphalt);
+  --ns-border: #a9aca8;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #eef0ec;
+  --ns-muted: #4c5257;
+  --focus: #1d1f22;
+  font-size: 16px;
+  line-height: 1.5;
+}
+@media (prefers-color-scheme: dark) {
+  #agent-app { --ns-bg: #e5e2d9; --ns-panelbg: #e5e2d9; --ns-msgbg: #d6d3c9; }
+}
+
+.assistant-panels { margin-top: 10px; }
+/* The height is set only once the chat is there, so that a failed start leaves no empty box. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 460px; }
+#agent-app.ns-composed-app:not(:has(.ns-msg.user)) [data-ns-slot="chat"] { height: 290px; }
+/* With "Developer" on, the graph and the log stand under the chat. */
+#agent-app:not([data-dev="true"]) [data-ns-slot="agents"] { display: none; }
+#agent-app [data-ns-slot="agents"] { margin-top: 10px; color: var(--ns-fg); }
+
+#agent-app :is(.ns-chat, .ns-agents, .ns-anode, .ns-msg, .ns-inputbar input, .ns-inputbar button, .ns-llmbadge, .ns-devtoggle, .ns-settings, .ns-settings-body :is(input, select, button)) { border-radius: 2px; }
+#agent-app .ns-chat { min-height: 0; background: var(--ns-bg); color: var(--ns-fg); }
+#agent-app .ns-agents { background: var(--ns-bg); }
+#agent-app .ns-header { flex-wrap: wrap; padding-bottom: 6px; border-bottom-color: currentcolor; color: var(--ink); }
+#agent-app .ns-header > .ns-title, #agent-app .ns-breadcrumb { display: none; }
+#agent-app .ns-llmbadge { margin-left: 0; }
+#agent-app .ns-llmbadge.error { border: 2px solid currentcolor; background: none; color: inherit; }
+#agent-app.no-key .ns-llmbadge { display: none; } /* the line above says it */
+#agent-app .ns-devtoggle { min-height: 36px; margin-left: auto; color: inherit; }
+#agent-app .ns-aicon { display: none; }
+#agent-app .ns-action-status { border-bottom: 1px solid var(--ns-border); }
+#agent-app .ns-settings { margin-top: 10px; background: var(--ns-panelbg); color: var(--ns-fg); }
+
+/* No text under 14 px. The runtime uses 10 to 13 px in many places. */
+#agent-app :is(.ns-agents h3, .ns-status, .ns-aname, .ns-arole, .ns-aaddr, .ns-mrole, .ns-modal-card h5, .ns-modal-card pre, .ns-mact, .ns-devtoggle, .ns-breadcrumb, .ns-llmbadge, .ns-turn-status-text,
+  .ns-graph, .ns-graph h3, .ns-log h3, .ns-node, .ns-tbox, .ns-row, .ns-toolbar input, .ns-pill, .ns-settings, .ns-settings summary, .ns-settings-body label, .ns-settings-body p, .ns-settings-body button,
+  .ns-in-use, .ns-hint, .ns-or, .ns-key-help, .ns-key-help a, .ns-key-providers small, .ns-rich table) { font-size: 14px; }
+#agent-app .ns-action-status, #agent-app #ns-export { font-size: 14px !important; }
+#agent-app :is(.ns-msg, .ns-inputbar input, .ns-inputbar button) { font-size: 16px; }
+#agent-app .ns-settings-body :is(input, select) { font-size: 16px; padding: 8px 10px; }
+#agent-app .ns-settings-body button { min-height: 44px; }
+#agent-app .ns-agents h3, #agent-app .ns-graph h3, #agent-app .ns-log h3 { font-family: inherit; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--ns-fg); }
+#agent-app .ns-hint.warn { color: #7a3b00; }
+#agent-app .ns-settings summary { min-height: 40px; }
+
+#agent-app button { margin: 0; font-family: inherit; line-height: 1.3; }
+#agent-app :is(input, select) { margin: 0; font-family: inherit; }
+#agent-app .ns-inputbar { flex-wrap: wrap; padding: 8px; gap: 8px; }
+#agent-app .ns-inputbar input { flex: 1 1 100%; min-height: 46px; }
+#agent-app .ns-inputbar button { min-height: 44px; }
+#agent-app .ns-inputbar .ns-send { flex: 1 1 auto; font-weight: 700; }
+#agent-app .ns-msg { overflow-wrap: anywhere; }
+#agent-app .ns-msg:not(.offer) { max-width: 94%; }
+#agent-app .ns-rich p { margin: .5em 0; }
+#agent-app :is(button, input, select, summary, a, [tabindex]):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* The model has stopped: the fixed rules can read the sentence. */
+#agent-app .offer { align-self: stretch; max-width: 100%; padding: 12px 14px; border: 3px solid var(--yellow); background: #fffaf0; color: #1d1f22; white-space: normal; }
+#agent-app .offer p { margin: 0; }
+#agent-app .offer button { min-height: 44px; margin-top: 10px; padding: 9px 18px; border: 0; background: var(--go); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+
+/* What code found when it compared the answer with the results. */
+#agent-app mark { padding: 0 3px; border-radius: 3px; background: #ffe08a; color: #1d1f22; text-decoration: underline wavy #8a4b00 1.5px; text-underline-offset: 4px; }
+#agent-app mark.from-you { background: transparent; text-decoration: underline dotted #4c5257 1.5px; }
+#agent-app :is(.answer-check, .answer-verdict) { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--ns-border); font-size: 14px; color: #2c4f38; }
+#agent-app .answer-verdict { color: #1d1f22; font-weight: 700; }
+#agent-app .answer-verdict + .answer-check { margin-top: 4px; padding-top: 0; border-top: 0; }
+#agent-app .answer-check-open { color: #6d3c00; font-weight: 600; }

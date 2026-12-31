@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "still_counting_hk"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
