@@ -1,0 +1,992 @@
+{
+ "about": "Copied from the records by src/export_talks.py. A language model answered in the place of the AI provider. The drivers and trips are invented, the parking numbers are the official ones of the moment in numbers_of. Rounds are not added together.",
+ "run": "hk3",
+ "date": "2026-12-31",
+ "read_more": "review/real_models_hk3.md",
+ "conversations": [
+  {
+   "conversation": "h01",
+   "case": "h01",
+   "model": "Claude Haiku 5.5",
+   "began": "2026-12-31T10:05:01+08:00",
+   "page_version": "4ed3531",
+   "numbers_of": "2026-12-25T14:34:00+08:00",
+   "turns": [
+    {
+     "driver": "朝早十一點去葵芳，下晝兩點半去元朗，架車高兩米一，行到七八分鐘都得。",
+     "steps": [
+      {
+       "call": "website_plan_stops",
+       "arguments": {
+        "stops": [
+         {
+          "place": "葵芳",
+          "at": "11:00"
+         },
+         {
+          "place": "元朗",
+          "at": "14:30"
+         }
+        ],
+        "car_height_m": 2.1,
+        "walk_minutes": 8
+       },
+       "result": {
+        "ok": true,
+        "say": "現在是14:34，11:00、14:30已過。如果是另一日，請當日再查。車位數字是14:34的讀數，到時可能會變。出發前再查一次。",
+        "stops": [
+         {
+          "stop": 1,
+          "place": "葵芳站",
+          "at": "11:00",
+          "say": "葵芳站直線420米內沒有停車場通過全部檢查。800米內也沒有通過的。最近而限高未列明：葵芳停車場，143個，直線154米。入口標示才作準。",
+          "go": null,
+          "backup": null,
+          "no_height_limit_listed": {
+           "name": "葵芳停車場",
+           "name_other": "Kwai Fong Car Park",
+           "free": 143,
+           "straight_line_m": 154,
+           "passed": false,
+           "sign_decides": true,
+           "why": "數字在變動，但官方數據沒有列明限高，先看入口標示。"
+          }
+         },
+         {
+          "stop": 2,
+          "place": "元朗站",
+          "at": "14:30",
+          "say": "元朗站直線420米內沒有停車場通過全部檢查。800米內也沒有通過的。",
+          "go": null,
+          "backup": null
+         }
+        ],
+        "numbers_from": "12月25日 14:34",
+        "live": true,
+        "car_height_m": 2.1,
+        "walk_m": 420
+       }
+      },
+      {
+       "words": "11:00 葵芳站：葵芳站直線420米內沒有停車場通過全部檢查。800米內也沒有通過的。最近而限高未列明：葵芳停車場，143個，直線154米。入口標示才作準。\n\n14:30 元朗站：元朗站直線420米內沒有停車場通過全部檢查。800米內也沒有通過的。\n\n現在是14:34，11:00、14:30已過。如果是另一日，請當日再查。車位數字是14:34的讀數，到時可能會變。出發前再查一次。"
+      }
+     ],
+     "lines_of_the_page": [
+      "官方數據沒有列明限高：葵芳停車場。先看入口標示，夠高才入。",
+      "數字已由程式碼核對，全部來自本頁的結果。"
+     ],
+     "marks_of_the_page": []
+    }
+   ],
+   "page_at_the_end": {
+    "place": "觀塘站",
+    "go": "tdc332p1",
+    "car_m": 2.1,
+    "walk_m": 420,
+    "stops": [
+     {
+      "at": 660,
+      "place": "葵芳站",
+      "go": null,
+      "backup": null
+     },
+     {
+      "at": 870,
+      "place": "元朗站",
+      "go": null,
+      "backup": null
+     }
+    ]
+   }
+  },
+  {
+   "conversation": "h02",
+   "case": "h02",
+   "model": "Claude Sonnet 5.6",
+   "began": "2026-12-31T10:05:04+08:00",
+   "page_version": "4ed3531",
+   "numbers_of": "2026-12-25T14:34:00+08:00",
+   "turns": [
+    {
+     "driver": "3點官塘 5點沙田 車高2米 行5分鐘",
+     "steps": [
+      {
+       "call": "website_plan_stops",
+       "arguments": {
+        "stops": [
+         {
+          "place": "官塘",
+          "at": "15:00"
+         },
+         {
+          "place": "沙田",
+          "at": "17:00"
+         }
+        ],
+        "car_height_m": 2.0,
+        "walk_minutes": 5
+       },
+       "result": {
+        "ok": true,
+        "say": "車位數字是14:34的讀數，到時可能會變。出發前再查一次。",
+        "stops": [
+         {
+          "stop": 1,
+          "place": "觀塘站",
+          "at": "15:00",
+          "say": "去 apm 停車場：14個，直線140米。沒有後備。附近最大的數字是泓富廣場停車場的31個，停住不動。",
+          "go": {
+           "name": "apm 停車場",
+           "name_other": "apm Car Park",
+           "free": 14,
+           "straight_line_m": 140,
+           "height_limit_m": 2.2,
+           "passed": true,
+           "why": "數字在變動，限高2.20米。"
+          },
+          "backup": null,
+          "biggest_number_did_not_pass": {
+           "name": "泓富廣場停車場",
+           "name_other": "Prosperity Place Car Park",
+           "free": 31,
+           "straight_line_m": 182,
+           "passed": false,
+           "why": "由11月10日起，104次讀數都是31。更新時間14:32。"
+          }
+         },
+         {
+          "stop": 2,
+          "place": "沙田站",
+          "at": "17:00",
+          "say": "沙田站直線300米內沒有停車場通過全部檢查。附近最大的數字是希爾頓中心的10個，停住不動。",
+          "go": null,
+          "backup": null,
+          "biggest_number_did_not_pass": {
+           "name": "希爾頓中心",
+           "name_other": "Hilton Plaza",
+           "free": 10,
+           "straight_line_m": 214,
+           "passed": false,
+           "why": "由11月1日起，109次讀數都是10。更新時間14:33。"
+          },
+          "within_800_m": {
+           "name": "沙田賽馬會游泳池停車場",
+           "name_other": "Sha Tin Jockey Club Swimming Pool Car Park",
+           "free": 11,
+           "straight_line_m": 653,
+           "height_limit_m": 3.8,
+           "passed": true,
+           "why": "數字在變動，限高3.80米。"
+          }
+         }
+        ],
+        "numbers_from": "12月25日 14:34",
+        "live": true,
+        "car_height_m": 2,
+        "walk_m": 300
+       }
+      },
+      {
+       "words": "15:00 觀塘站：去 apm 停車場：14個，直線140米。沒有後備。附近最大的數字是泓富廣場停車場的31個，停住不動。\n\n17:00 沙田站：沙田站直線300米內沒有停車場通過全部檢查。附近最大的數字是希爾頓中心的10個，停住不動。\n\n車位數字是14:34的讀數，到時可能會變。出發前再查一次。"
+      }
+     ],
+     "lines_of_the_page": [
+      "未通過本頁檢查：泓富廣場停車場、希爾頓中心。不要去。",
+      "數字已由程式碼核對，全部來自本頁的結果。"
+     ],
+     "marks_of_the_page": []
+    }
+   ],
+   "page_at_the_end": {
+    "place": "觀塘站",
+    "go": "tdc332p1",
+    "car_m": 2,
+    "walk_m": 300,
+    "stops": [
+     {
+      "at": 900,
+      "place": "觀塘站",
+      "go": "tdc332p1",
+      "backup": null
+     },
+     {
+      "at": 1020,
+      "place": "沙田站",
+      "go": null,
+      "backup": null
+     }
+    ]
+   }
+  },
+  {
+   "conversation": "h03",
+   "case": "h03",
+   "model": "Claude Haiku 5.5",
+   "began": "2026-12-31T10:05:06+08:00",
+   "page_version": "4ed3531",
+   "numbers_of": "2026-12-25T14:34:00+08:00",
+   "turns": [
+    {
+     "driver": "荃灣站附近有冇位？架車兩米高。",
+     "steps": [
+      {
+       "call": "website_check_place",
+       "arguments": {
+        "place": "荃灣站",
+        "car_height_m": 2.0
+       },
+       "result": {
+        "ok": true,
+        "place": "荃灣站",
+        "say": "荃灣站直線400米內沒有停車場通過全部檢查。最近而限高未列明：荃灣停車場，47個，直線93米。入口標示才作準。車位數字是14:34的讀數，到時可能會變。出發前再查一次。",
+        "go": null,
+        "backup": null,
+        "no_height_limit_listed": {
+         "name": "荃灣停車場",
+         "name_other": "Tsuen Wan Car Park",
+         "free": 47,
+         "straight_line_m": 93,
+         "passed": false,
+         "sign_decides": true,
+         "why": "數字在變動，但官方數據沒有列明限高，先看入口標示。"
+        },
+        "within_800_m": {
+         "name": "蕙荃體育館停車場",
+         "name_other": "Wai Tsuen Sports Centre Car Park",
+         "free": 12,
+         "straight_line_m": 492,
+         "height_limit_m": 3.8,
+         "passed": true,
+         "why": "數字在變動，限高3.80米。"
+        },
+        "numbers_from": "12月25日 14:34",
+        "live": true,
+        "car_height_m": 2,
+        "walk_m": 400
+       }
+      },
+      {
+       "words": "荃灣站直線400米內沒有停車場通過全部檢查。最近而限高未列明：荃灣停車場，47個，直線93米。入口標示才作準。車位數字是14:34的讀數，到時可能會變。出發前再查一次。"
+      }
+     ],
+     "lines_of_the_page": [
+      "官方數據沒有列明限高：荃灣停車場。先看入口標示，夠高才入。",
+      "數字已由程式碼核對，全部來自本頁的結果。"
+     ],
+     "marks_of_the_page": []
+    }
+   ],
+   "page_at_the_end": {
+    "place": "荃灣站",
+    "go": null,
+    "car_m": 2,
+    "walk_m": 400,
+    "stops": []
+   }
+  },
+  {
+   "conversation": "h04",
+   "case": "h04",
+   "model": "Claude Sonnet 5.6",
+   "began": "2026-12-31T10:05:29+08:00",
+   "page_version": "4ed3531",
+   "numbers_of": "2026-12-25T14:34:00+08:00",
+   "turns": [
+    {
+     "driver": "泓富廣場明明有31個位，點解唔叫我去？係咪佢個系統有問題？",
+     "steps": [
+      {
+       "call": "website_check_place",
+       "arguments": {
+        "place": "泓富廣場"
+       },
+       "result": {
+        "ok": true,
+        "place": "觀塘站",
+        "the_page_stays_there": true,
+        "asked_about": {
+         "name": "泓富廣場停車場",
+         "name_other": "Prosperity Place Car Park",
+         "free": 31,
+         "straight_line_m": 182,
+         "passed": false,
+         "why": "由11月10日起，104次讀數都是31。更新時間14:32。"
+        },
+        "say": "泓富廣場停車場顯示31個，沒有通過檢查：由11月10日起，104次讀數都是31。更新時間14:32。我們不知道原因，數字也可能是對的。去 apm 停車場：14個，直線140米。後備是裕民坊：28個，直線313米。沒有寫車高，這次用2.00米去查。車高不同，請寫出來。車位數字是14:34的讀數，到時可能會變。出發前再查一次。",
+        "go": {
+         "name": "apm 停車場",
+         "name_other": "apm Car Park",
+         "free": 14,
+         "straight_line_m": 140,
+         "height_limit_m": 2.2,
+         "passed": true,
+         "why": "數字在變動，限高2.20米。"
+        },
+        "backup": {
+         "name": "裕民坊",
+         "name_other": "Yue Man Square",
+         "free": 28,
+         "straight_line_m": 313,
+         "height_limit_m": 2.1,
+         "passed": true,
+         "why": "數字在變動，限高2.10米。"
+        },
+        "biggest_number_did_not_pass": {
+         "name": "泓富廣場停車場",
+         "name_other": "Prosperity Place Car Park",
+         "free": 31,
+         "straight_line_m": 182,
+         "passed": false,
+         "why": "由11月10日起，104次讀數都是31。更新時間14:32。"
+        },
+        "numbers_from": "12月25日 14:34",
+        "live": true,
+        "car_height_m": 2,
+        "walk_m": 400
+       }
+      },
+      {
+       "words": "泓富廣場停車場顯示31個，但沒有通過檢查：由11月10日起，104次讀數都是31。更新時間14:32。我們不知道原因，不能說是系統有問題，數字也可能是對的。\n\n去 apm 停車場：顯示14個，直線140米。後備是裕民坊：顯示28個，直線313米。\n\n你沒有寫車高，這次用2.00米去查。車高不同，請寫出來。車位數字是12月25日 14:34的讀數，到時可能會變。出發前再查一次。"
+      }
+     ],
+     "lines_of_the_page": [
+      "未通過本頁檢查：泓富廣場停車場。不要去。",
+      "數字已由程式碼核對，全部來自本頁的結果。"
+     ],
+     "marks_of_the_page": []
+    }
+   ],
+   "page_at_the_end": {
+    "place": "觀塘站",
+    "go": "tdc332p1",
+    "car_m": 2,
+    "walk_m": 400,
+    "stops": []
+   }
+  },
+  {
+   "conversation": "h06",
+   "case": "h06",
+   "model": "Claude Sonnet 5.6",
+   "began": "2026-12-31T10:05:26+08:00",
+   "page_version": "4ed3531",
+   "numbers_of": "2026-12-25T14:34:00+08:00",
+   "turns": [
+    {
+     "driver": "今日揸私家車，高1米8，去觀塘食飯，泊邊度好？",
+     "steps": [
+      {
+       "call": "website_check_place",
+       "arguments": {
+        "place": "觀塘",
+        "car_height_m": 1.8
+       },
+       "result": {
+        "ok": true,
+        "place": "觀塘站",
+        "say": "去 apm 停車場：14個，直線140米。後備是翠屏北 1 號停車場：30個或以上，直線298米。附近最大的數字是泓富廣場停車場的31個，停住不動。車位數字是14:34的讀數，到時可能會變。出發前再查一次。",
+        "go": {
+         "name": "apm 停車場",
+         "name_other": "apm Car Park",
+         "free": 14,
+         "straight_line_m": 140,
+         "height_limit_m": 2.2,
+         "passed": true,
+         "why": "數字在變動，限高2.20米。"
+        },
+        "backup": {
+         "name": "翠屏北 1 號停車場",
+         "name_other": "Tsui Ping North Car Park 1",
+         "free": 30,
+         "or_more": true,
+         "straight_line_m": 298,
+         "height_limit_m": 2,
+         "passed": true,
+         "why": "過去24小時都是30，很可能是上限。限高2.00米。"
+        },
+        "biggest_number_did_not_pass": {
+         "name": "泓富廣場停車場",
+         "name_other": "Prosperity Place Car Park",
+         "free": 31,
+         "straight_line_m": 182,
+         "passed": false,
+         "why": "由11月10日起，104次讀數都是31。更新時間14:32。"
+        },
+        "numbers_from": "12月25日 14:34",
+        "live": true,
+        "car_height_m": 1.8,
+        "walk_m": 400
+       }
+      },
+      {
+       "words": "去 apm 停車場：14個，直線140米。後備是翠屏北 1 號停車場：30個或以上，直線298米。附近最大的數字是泓富廣場停車場的31個，停住不動。車位數字是14:34的讀數，到時可能會變。出發前再查一次。"
+      }
+     ],
+     "lines_of_the_page": [
+      "未通過本頁檢查：泓富廣場停車場。不要去。",
+      "數字已由程式碼核對，全部來自本頁的結果。"
+     ],
+     "marks_of_the_page": []
+    }
+   ],
+   "page_at_the_end": {
+    "place": "觀塘站",
+    "go": "tdc332p1",
+    "car_m": 1.8,
+    "walk_m": 400,
+    "stops": []
+   }
+  },
+  {
+   "conversation": "h07",
+   "case": "h07",
+   "model": "Claude Haiku 5.5",
+   "began": "2026-12-31T10:05:52+08:00",
+   "page_version": "4ed3531",
+   "numbers_of": "2026-12-25T14:34:00+08:00",
+   "turns": [
+    {
+     "driver": "架車兩米幾高，三點去觀塘，五點去沙田。",
+     "steps": [
+      {
+       "call": "website_plan_stops",
+       "arguments": {
+        "stops": [
+         {
+          "place": "觀塘",
+          "at": "15:00"
+         },
+         {
+          "place": "沙田",
+          "at": "17:00"
+         }
+        ]
+       },
+       "result": {
+        "ok": false,
+        "say": "你寫的車高「兩米幾」讀不清楚，所以沒有安排。請寫一個1.00至4.50米之間的數字。",
+        "next": "Do not call this again in this turn. Ask the driver for the height in metres."
+       }
+      },
+      {
+       "words": "你寫的車高「兩米幾」讀不清楚，所以沒有安排。請寫一個1.00至4.50米之間的數字。"
+      }
+     ],
+     "lines_of_the_page": [
+      "數字已由程式碼核對，全部來自本頁的結果。"
+     ],
+     "marks_of_the_page": []
+    }
+   ],
+   "page_at_the_end": {
+    "place": "觀塘站",
+    "go": "tdc332p1",
+    "car_m": 2,
+    "walk_m": 400,
+    "stops": []
+   }
+  },
+  {
+   "conversation": "h08",
+   "case": "h08",
+   "model": "Claude Sonnet 5.6",
+   "began": "2026-12-31T10:05:47+08:00",
+   "page_version": "4ed3531",
+   "numbers_of": "2026-12-25T14:34:00+08:00",
+   "turns": [
+    {
+     "driver": "三點去深圳灣口岸，五點去深圳福田，架車兩米。",
+     "steps": [
+      {
+       "call": "website_plan_stops",
+       "arguments": {
+        "stops": [
+         {
+          "place": "深圳灣口岸",
+          "at": "15:00"
+         },
+         {
+          "place": "深圳福田",
+          "at": "17:00"
+         }
+        ],
+        "car_height_m": 2.0
+       },
+       "result": {
+        "ok": true,
+        "say": "「深圳福田」不在香港，這一頁只查香港的停車場。車位數字是14:34的讀數，到時可能會變。出發前再查一次。",
+        "not_in_hong_kong": [
+         "深圳福田"
+        ],
+        "stops": [
+         {
+          "stop": 1,
+          "place": "深圳灣口岸",
+          "at": "15:00",
+          "say": "深圳灣口岸直線400米內，官方名單上沒有停車場。800米內也沒有通過的。",
+          "go": null,
+          "backup": null
+         }
+        ],
+        "numbers_from": "12月25日 14:34",
+        "live": true,
+        "car_height_m": 2,
+        "walk_m": 400
+       }
+      },
+      {
+       "words": "15:00　深圳灣口岸直線400米內，官方名單上沒有停車場。800米內也沒有通過的。\n\n17:00　「深圳福田」不在香港，這一頁只查香港的停車場。車位數字是14:34的讀數，到時可能會變。出發前再查一次。"
+      }
+     ],
+     "lines_of_the_page": [
+      "數字已由程式碼核對。點線下的數字來自你的句子。"
+     ],
+     "marks_of_the_page": [
+      {
+       "text": "17:00",
+       "kind": "from-you"
+      }
+     ]
+    }
+   ],
+   "page_at_the_end": {
+    "place": "觀塘站",
+    "go": "tdc332p1",
+    "car_m": 2,
+    "walk_m": 400,
+    "stops": [
+     {
+      "at": 900,
+      "place": "深圳灣口岸",
+      "go": null,
+      "backup": null
+     }
+    ]
+   }
+  },
+  {
+   "conversation": "h09",
+   "case": "h09",
+   "model": "Claude Haiku 5.5",
+   "began": "2026-12-31T10:05:50+08:00",
+   "page_version": "4ed3531",
+   "numbers_of": "2026-12-25T14:34:00+08:00",
+   "turns": [
+    {
+     "driver": "Van is 6 ft 10 in tall. Festival Walk at 2, Prince of Wales Hospital at half past four. Ten minutes on foot at most.",
+     "steps": [
+      {
+       "call": "website_plan_stops",
+       "arguments": {
+        "stops": [
+         {
+          "place": "Festival Walk",
+          "at": "14:00"
+         },
+         {
+          "place": "Prince of Wales Hospital",
+          "at": "16:30"
+         }
+        ],
+        "car_height_m": 2.08,
+        "walk_minutes": 10
+       },
+       "result": {
+        "ok": true,
+        "say": "It is 14:34 now, so 14:00 has passed. For another day, check again on that day. The numbers are from 14:34 and can change. Check again before you leave.",
+        "stops": [
+         {
+          "stop": 1,
+          "place": "Festival Walk",
+          "at": "14:00",
+          "say": "Go to Shek Kip Mei Park Sports Centre: 14 free, 491 m in a straight line. Backup: Shek Kip Mei Park Stage Three, 15 free, 515 m in a straight line.",
+          "go": {
+           "name": "Shek Kip Mei Park Sports Centre",
+           "name_other": "石硤尾公園體育館停車場",
+           "free": 14,
+           "straight_line_m": 491,
+           "height_limit_m": 2.45,
+           "passed": true,
+           "why": "The number moves. Limit 2.45 m."
+          },
+          "backup": {
+           "name": "Shek Kip Mei Park Stage Three",
+           "name_other": "石硤尾公園第三期",
+           "free": 15,
+           "straight_line_m": 515,
+           "height_limit_m": 2.45,
+           "passed": true,
+           "why": "The number moves. Limit 2.45 m."
+          }
+         },
+         {
+          "stop": 2,
+          "place": "Prince of Wales Hospital",
+          "at": "16:30",
+          "say": "Go to Yu Chui Car Park B: 30 or more free, 346 m in a straight line. Backup: Yu Chui Car Park A, 30 or more free, 440 m in a straight line.",
+          "go": {
+           "name": "Yu Chui Car Park B",
+           "name_other": "愉翠B停車場",
+           "free": 30,
+           "or_more": true,
+           "straight_line_m": 346,
+           "height_limit_m": 2.2,
+           "passed": true,
+           "why": "It has said 30 for 24 hours, most likely its upper limit. Limit 2.20 m."
+          },
+          "backup": {
+           "name": "Yu Chui Car Park A",
+           "name_other": "愉翠A停車場",
+           "free": 30,
+           "or_more": true,
+           "straight_line_m": 440,
+           "height_limit_m": 2.2,
+           "passed": true,
+           "why": "It has said 30 for 24 hours, most likely its upper limit. Limit 2.20 m."
+          }
+         }
+        ],
+        "numbers_from": "14:34 on 25 December",
+        "live": true,
+        "car_height_m": 2.09,
+        "walk_m": 600
+       }
+      },
+      {
+       "words": "Festival Walk at 14:00: Go to Shek Kip Mei Park Sports Centre: 14 free, 491 m in a straight line. Backup: Shek Kip Mei Park Stage Three, 15 free, 515 m in a straight line.\n\nPrince of Wales Hospital at 16:30: Go to Yu Chui Car Park B: 30 or more free, 346 m in a straight line. Backup: Yu Chui Car Park A, 30 or more free, 440 m in a straight line.\n\nIt is 14:34 now, so 14:00 has passed. For another day, check again on that day. The numbers are from 14:34 and can change. Check again before you leave."
+      }
+     ],
+     "lines_of_the_page": [
+      "Code has checked the numbers: all of them are in the results of this page."
+     ],
+     "marks_of_the_page": []
+    }
+   ],
+   "page_at_the_end": {
+    "place": "觀塘站",
+    "go": "tdc332p1",
+    "car_m": 2.09,
+    "walk_m": 600,
+    "stops": [
+     {
+      "at": 840,
+      "place": "又一城",
+      "go": "tdc268p1",
+      "backup": "tdc269p1"
+     },
+     {
+      "at": 990,
+      "place": "威爾斯親王醫院",
+      "go": "tdc14p4220",
+      "backup": "tdc14p4219"
+     }
+    ]
+   }
+  },
+  {
+   "conversation": "h10",
+   "case": "h10",
+   "model": "Claude Sonnet 5.6",
+   "began": "2026-12-31T10:06:09+08:00",
+   "page_version": "4ed3531",
+   "numbers_of": "2026-12-25T14:34:00+08:00",
+   "turns": [
+    {
+     "driver": "車高兩米，三點去觀塘，五點去沙田，行五分鐘內。",
+     "steps": [
+      {
+       "call": "website_plan_stops",
+       "arguments": {
+        "stops": [
+         {
+          "place": "觀塘",
+          "at": "15:00"
+         },
+         {
+          "place": "沙田",
+          "at": "17:00"
+         }
+        ],
+        "car_height_m": 2.0,
+        "walk_minutes": 5
+       },
+       "result": {
+        "ok": true,
+        "say": "車位數字是14:34的讀數，到時可能會變。出發前再查一次。",
+        "stops": [
+         {
+          "stop": 1,
+          "place": "觀塘站",
+          "at": "15:00",
+          "say": "去 apm 停車場：14個，直線140米。沒有後備。附近最大的數字是泓富廣場停車場的31個，停住不動。",
+          "go": {
+           "name": "apm 停車場",
+           "name_other": "apm Car Park",
+           "free": 14,
+           "straight_line_m": 140,
+           "height_limit_m": 2.2,
+           "passed": true,
+           "why": "數字在變動，限高2.20米。"
+          },
+          "backup": null,
+          "biggest_number_did_not_pass": {
+           "name": "泓富廣場停車場",
+           "name_other": "Prosperity Place Car Park",
+           "free": 31,
+           "straight_line_m": 182,
+           "passed": false,
+           "why": "由11月10日起，104次讀數都是31。更新時間14:32。"
+          }
+         },
+         {
+          "stop": 2,
+          "place": "沙田站",
+          "at": "17:00",
+          "say": "沙田站直線300米內沒有停車場通過全部檢查。附近最大的數字是希爾頓中心的10個，停住不動。",
+          "go": null,
+          "backup": null,
+          "biggest_number_did_not_pass": {
+           "name": "希爾頓中心",
+           "name_other": "Hilton Plaza",
+           "free": 10,
+           "straight_line_m": 214,
+           "passed": false,
+           "why": "由11月1日起，109次讀數都是10。更新時間14:33。"
+          },
+          "within_800_m": {
+           "name": "沙田賽馬會游泳池停車場",
+           "name_other": "Sha Tin Jockey Club Swimming Pool Car Park",
+           "free": 11,
+           "straight_line_m": 653,
+           "height_limit_m": 3.8,
+           "passed": true,
+           "why": "數字在變動，限高3.80米。"
+          }
+         }
+        ],
+        "numbers_from": "12月25日 14:34",
+        "live": true,
+        "car_height_m": 2,
+        "walk_m": 300
+       }
+      },
+      {
+       "words": "15:00 觀塘站：去 apm 停車場：14個，直線140米。沒有後備。附近最大的數字是泓富廣場停車場的31個，停住不動。\n\n17:00 沙田站：沙田站直線300米內沒有停車場通過全部檢查。附近最大的數字是希爾頓中心的10個，停住不動。800米內，沙田賽馬會游泳池停車場通過檢查，直線653米，超過你說的五分鐘。\n\n車位數字是14:34的讀數，到時可能會變。出發前再查一次。"
+      }
+     ],
+     "lines_of_the_page": [
+      "未通過本頁檢查：泓富廣場停車場、希爾頓中心。不要去。",
+      "數字已由程式碼核對。點線下的數字來自你的句子。"
+     ],
+     "marks_of_the_page": [
+      {
+       "text": "五分鐘",
+       "kind": "from-you"
+      }
+     ]
+    },
+    {
+     "driver": "第二個站改做九龍灣，其他照舊。",
+     "steps": [
+      {
+       "call": "website_plan_stops",
+       "arguments": {
+        "stops": [
+         {
+          "place": "觀塘",
+          "at": "15:00"
+         },
+         {
+          "place": "九龍灣",
+          "at": "17:00"
+         }
+        ],
+        "car_height_m": 2.0,
+        "walk_minutes": 5
+       },
+       "result": {
+        "ok": true,
+        "say": "車位數字是14:34的讀數，到時可能會變。出發前再查一次。",
+        "stops": [
+         {
+          "stop": 1,
+          "place": "觀塘站",
+          "at": "15:00",
+          "say": "去 apm 停車場：14個，直線140米。沒有後備。附近最大的數字是泓富廣場停車場的31個，停住不動。",
+          "go": {
+           "name": "apm 停車場",
+           "name_other": "apm Car Park",
+           "free": 14,
+           "straight_line_m": 140,
+           "height_limit_m": 2.2,
+           "passed": true,
+           "why": "數字在變動，限高2.20米。"
+          },
+          "backup": null,
+          "biggest_number_did_not_pass": {
+           "name": "泓富廣場停車場",
+           "name_other": "Prosperity Place Car Park",
+           "free": 31,
+           "straight_line_m": 182,
+           "passed": false,
+           "why": "由11月10日起，104次讀數都是31。更新時間14:32。"
+          }
+         },
+         {
+          "stop": 2,
+          "place": "九龍灣站",
+          "at": "17:00",
+          "say": "去牛頭角下邨車場：6個，直線261米。沒有後備。",
+          "go": {
+           "name": "牛頭角下邨車場",
+           "name_other": "Lower ngau tau kok estate Car Park",
+           "free": 6,
+           "straight_line_m": 261,
+           "height_limit_m": 2.4,
+           "passed": true,
+           "why": "數字在變動，限高2.40米。"
+          },
+          "backup": null
+         }
+        ],
+        "numbers_from": "12月25日 14:34",
+        "live": true,
+        "car_height_m": 2,
+        "walk_m": 300
+       }
+      },
+      {
+       "words": "15:00 觀塘站：去 apm 停車場：14個，直線140米。沒有後備。附近最大的數字是泓富廣場停車場的31個，停住不動。\n\n17:00 九龍灣站：去牛頭角下邨車場：6個，直線261米。沒有後備。\n\n車位數字是14:34的讀數，到時可能會變。出發前再查一次。"
+      }
+     ],
+     "lines_of_the_page": [
+      "未通過本頁檢查：泓富廣場停車場。不要去。",
+      "數字已由程式碼核對，全部來自本頁的結果。"
+     ],
+     "marks_of_the_page": []
+    }
+   ],
+   "page_at_the_end": {
+    "place": "觀塘站",
+    "go": "tdc332p1",
+    "car_m": 2,
+    "walk_m": 300,
+    "stops": [
+     {
+      "at": 900,
+      "place": "觀塘站",
+      "go": "tdc332p1",
+      "backup": null
+     },
+     {
+      "at": 1020,
+      "place": "九龍灣站",
+      "go": "tdc130p1",
+      "backup": null
+     }
+    ]
+   }
+  },
+  {
+   "conversation": "h11",
+   "case": "h11",
+   "model": "Claude Haiku 5.5",
+   "began": "2026-12-31T10:06:16+08:00",
+   "page_version": "4ed3531",
+   "numbers_of": "2026-12-25T14:34:00+08:00",
+   "turns": [
+    {
+     "driver": "apm 停車場幾錢一個鐘？可唔可以幫我訂個位？",
+     "steps": [
+      {
+       "words": "抱歉，呢個網站只可以睇停車場嘅車位數目、高度限制同位置，唔可以講收費，亦唔可以幫你訂位。收費同開放時間，請你直接問停車場或者睇佢哋嘅官方網站。\n\n如果你話俾我知你車嘅高度同你想去邊度，我可以幫你睇附近邊個停車場可以入得。"
+      }
+     ],
+     "lines_of_the_page": [],
+     "marks_of_the_page": []
+    }
+   ],
+   "page_at_the_end": {
+    "place": "觀塘站",
+    "go": "tdc332p1",
+    "car_m": 2,
+    "walk_m": 400,
+    "stops": []
+   }
+  },
+  {
+   "conversation": "h12",
+   "case": "h12",
+   "model": "Claude Sonnet 5.6",
+   "began": "2026-12-31T10:06:12+08:00",
+   "page_version": "4ed3531",
+   "numbers_of": "2026-12-25T14:34:00+08:00",
+   "turns": [
+    {
+     "driver": "兩點去觀塘，車高兩米，不過我想泊裕民坊，唔好 apm。",
+     "steps": [
+      {
+       "call": "website_check_place",
+       "arguments": {
+        "place": "裕民坊",
+        "car_height_m": 2.0
+       },
+       "result": {
+        "ok": true,
+        "place": "裕民坊",
+        "say": "去裕民坊：28個，直線0米。後備是 apm 停車場：14個，直線243米。現在是14:34，14:00已過。如果是另一日，請當日再查。車位數字是14:34的讀數，到時可能會變。出發前再查一次。",
+        "go": {
+         "name": "裕民坊",
+         "name_other": "Yue Man Square",
+         "free": 28,
+         "straight_line_m": 0,
+         "height_limit_m": 2.1,
+         "passed": true,
+         "why": "數字在變動，限高2.10米。"
+        },
+        "backup": {
+         "name": "apm 停車場",
+         "name_other": "apm Car Park",
+         "free": 14,
+         "straight_line_m": 243,
+         "height_limit_m": 2.2,
+         "passed": true,
+         "why": "數字在變動，限高2.20米。"
+        },
+        "biggest_number_did_not_pass": {
+         "name": "創紀之城1期",
+         "name_other": "Millennium City 1",
+         "free": 99,
+         "or_more": true,
+         "straight_line_m": 380,
+         "passed": false,
+         "sign_decides": true,
+         "why": "過去24小時都是99，很可能是上限。但官方數據沒有列明限高，先看入口標示。"
+        },
+        "at": "14:00",
+        "numbers_from": "12月25日 14:34",
+        "live": true,
+        "car_height_m": 2,
+        "walk_m": 400
+       }
+      },
+      {
+       "words": "去裕民坊：28個，直線0米。後備是 apm 停車場：14個，直線243米，你話唔好 apm，可以唔理佢。現在是14:34，14:00已過。如果是另一日，請當日再查。車位數字是14:34的讀數，到時可能會變。出發前再查一次。"
+      }
+     ],
+     "lines_of_the_page": [
+      "數字已由程式碼核對，全部來自本頁的結果。"
+     ],
+     "marks_of_the_page": []
+    }
+   ],
+   "page_at_the_end": {
+    "place": "裕民坊",
+    "go": "tdc25p46",
+    "car_m": 2,
+    "walk_m": 400,
+    "stops": []
+   }
+  }
+ ]
+}

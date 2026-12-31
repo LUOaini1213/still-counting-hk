@@ -1,0 +1,2399 @@
+{
+ "made": "by src/count.py from data/readings.json and data/places.json",
+ "source": "Transport Department, DATA.GOV.HK, dataset \"Parking vacancy data\": https://resource.data.one.gov.hk/td/carpark/vacancy_all.json and basic_info_all.json; past readings from the historical archive of DATA.GOV.HK",
+ "words": "We know only that the readings are equal. We do not know why a number stands still, it may be right, and we cannot see the car parks.",
+ "readings": {
+  "all": 119,
+  "from_the_archive": 118,
+  "live": "2026-12-25T14:34",
+  "in_the_last_28_days": 102,
+  "first": "2024-07-01T12:00",
+  "days_with_four_readings": 22
+ },
+ "now": {
+  "time": "2026-12-25T14:34",
+  "car_parks": 566,
+  "what_they_show": {
+   "number": 457,
+   "minus_1": 75,
+   "only_yes_or_no": 11,
+   "no_entry_for_cars": 13,
+   "closed": 10
+  },
+  "number": {
+   "count": 457,
+   "of": 566,
+   "percent": 80.7
+  },
+  "number_above_0": 412,
+  "no_number_for_cars": {
+   "count": 109,
+   "of": 566,
+   "percent": 19.3
+  },
+  "number_with_an_update_time_of_the_last_hour": {
+   "count": 432,
+   "of": 457,
+   "percent": 94.5
+  },
+  "groups": {
+   "moves": 319,
+   "not_compared": 1,
+   "zero": 13,
+   "cap_30": 101,
+   "cap_99": 2,
+   "own_top": 7,
+   "still": 14
+  },
+  "same_above_0_for_24_hours": {
+   "count": 124,
+   "of": 412,
+   "percent": 30.1
+  },
+  "of_these_with_an_update_time_of_the_last_hour": {
+   "count": 123,
+   "of": 124,
+   "percent": 99.2
+  },
+  "of_these_explained_by_the_two_caps": {
+   "count": 103,
+   "of": 124,
+   "percent": 83.1
+  },
+  "numbers_above_0_outside_the_two_caps": 267,
+  "still_outside_the_two_caps_and_not_at_its_own_top": {
+   "count": 14,
+   "of": 267,
+   "percent": 5.2
+  },
+  "still_and_fresh": {
+   "count": 14,
+   "of": 14,
+   "percent": 100.0
+  },
+  "still_with_an_update_time_of_the_last_5_minutes": {
+   "count": 12,
+   "of": 14,
+   "percent": 85.7
+  },
+  "still_with_a_number_of_10_or_more": 12,
+  "still_below_a_number_it_showed_before": 8,
+  "zero_for_24_hours": {
+   "count": 13,
+   "of": 45,
+   "percent": 28.9
+  },
+  "at_a_cap_now": {
+   "count": 120,
+   "of": 412,
+   "percent": 29.1
+  }
+ },
+ "now_note": "25 December is a public holiday. The past days are in rule_check and in driver.",
+ "caps": {
+  "cap_30": {
+   "car_parks_with_a_number": 144,
+   "numbers_read": 16126,
+   "highest": 30,
+   "at_the_cap": {
+    "count": 13016,
+    "of": 16126,
+    "percent": 80.7
+   },
+   "car_parks_never_below_the_cap": 71,
+   "since": "2026-03-01T15:00",
+   "how_found": "One operator (the part of the code before the \"p\" is the operator, by the data specification). Until December 2025 its car parks showed only yes or no."
+  },
+  "cap_99": {
+   "car_parks_with_a_number": 16,
+   "numbers_read": 1784,
+   "highest": 99,
+   "at_the_cap": {
+    "count": 1243,
+    "of": 1784,
+    "percent": 69.7
+   },
+   "car_parks_never_below_the_cap": 1,
+   "since": "2025-12-26T03:00",
+   "how_found": "Different operator codes, mostly large malls. The highest number is exactly 99 at each. No text of the feed says so: it is our reading of the numbers.",
+   "car_parks": [
+    {
+     "code": "tdc279p1",
+     "name_tc": "新城市廣場一期停車場",
+     "name_en": "New Town Plaza I",
+     "times_99": 74,
+     "readings": 113
+    },
+    {
+     "code": "tdc280p1",
+     "name_tc": "新城市廣場三期停車場",
+     "name_en": "New Town Plaza III",
+     "times_99": 70,
+     "readings": 113
+    },
+    {
+     "code": "tdc304p1",
+     "name_tc": "大埔超級城多層停車場",
+     "name_en": "Tai Po Mega Mall Multi-Storey Carpark",
+     "times_99": 107,
+     "readings": 113
+    },
+    {
+     "code": "tdc306p1",
+     "name_tc": "新城市中央廣場",
+     "name_en": "HomeSquare",
+     "times_99": 101,
+     "readings": 112
+    },
+    {
+     "code": "tdc312p1",
+     "name_tc": "新都會廣場",
+     "name_en": "Metroplaza",
+     "times_99": 68,
+     "readings": 112
+    },
+    {
+     "code": "tdc319p1",
+     "name_tc": "新達廣場停車場",
+     "name_en": "Uptown Plaza Car Park",
+     "times_99": 52,
+     "readings": 112
+    },
+    {
+     "code": "tdc320p1",
+     "name_tc": "形點 I",
+     "name_en": "YOHO MALL I",
+     "times_99": 100,
+     "readings": 112
+    },
+    {
+     "code": "tdc322p1",
+     "name_tc": "將軍澳中心(商場)停車場",
+     "name_en": "Park Central Shopping Arcade Car Park",
+     "times_99": 60,
+     "readings": 109
+    },
+    {
+     "code": "tdc325p1",
+     "name_tc": "上水廣場停車場",
+     "name_en": "Landmark North Car Park",
+     "times_99": 100,
+     "readings": 112
+    },
+    {
+     "code": "tdc327p1",
+     "name_tc": "荃灣廣場停車場",
+     "name_en": "Tsuen Wan Plaza Car Park",
+     "times_99": 80,
+     "readings": 112
+    },
+    {
+     "code": "tdc330p1",
+     "name_tc": "Vcity 商業停車場",
+     "name_en": "Vcity Commercial Carpark",
+     "times_99": 12,
+     "readings": 112
+    },
+    {
+     "code": "tdc332p1",
+     "name_tc": "apm 停車場",
+     "name_en": "apm Car Park",
+     "times_99": 52,
+     "readings": 112
+    },
+    {
+     "code": "tdc343p1",
+     "name_tc": "東港城商場",
+     "name_en": "East Point City",
+     "times_99": 103,
+     "readings": 112
+    },
+    {
+     "code": "tdc368p1",
+     "name_tc": "MOKO新世紀廣場停車場",
+     "name_en": "MOKO Car Park",
+     "times_99": 74,
+     "readings": 111
+    },
+    {
+     "code": "tdc415p1",
+     "name_tc": "創紀之城1期",
+     "name_en": "Millennium City 1",
+     "times_99": 109,
+     "readings": 109
+    },
+    {
+     "code": "tdc416p1",
+     "name_tc": "創紀之城 2 & 3期",
+     "name_en": "Millennium City 2 & 3",
+     "times_99": 81,
+     "readings": 108
+    }
+   ]
+  }
+ },
+ "still_now": [
+  {
+   "code": "tdc74p13",
+   "name_tc": "廣福公園停車場",
+   "name_en": "Kwong Fuk Park",
+   "district_tc": "大埔區",
+   "number": 29,
+   "same_since": "2024-07-01T12:00",
+   "readings_since_then": 115,
+   "days_at_least": 907.1,
+   "last_other_number": null,
+   "highest_ever": 29,
+   "readings_with_a_number": 115,
+   "height_limit": 2.45,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 3,
+    "highest": 55
+   }
+  },
+  {
+   "code": "tdstt119",
+   "name_tc": "梅窩銀樹街",
+   "name_en": "Miu Wo Ngan Shu Street",
+   "district_tc": "離島區",
+   "number": 10,
+   "same_since": "2025-09-01T12:00",
+   "readings_since_then": 111,
+   "days_at_least": 480.1,
+   "last_other_number": null,
+   "highest_ever": 10,
+   "readings_with_a_number": 111,
+   "height_limit": 2.45,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 3,
+    "highest": 4
+   }
+  },
+  {
+   "code": "tdc242p1",
+   "name_tc": "高翔苑停車場",
+   "name_en": "Ko Cheung Court Car Park",
+   "district_tc": "觀塘區",
+   "number": 4,
+   "same_since": "2026-06-01T15:00",
+   "readings_since_then": 111,
+   "days_at_least": 207.0,
+   "last_other_number": null,
+   "highest_ever": 4,
+   "readings_with_a_number": 111,
+   "height_limit": null,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 60,
+    "highest": 355
+   }
+  },
+  {
+   "code": "tdc16p575",
+   "name_tc": "希爾頓中心",
+   "name_en": "Hilton Plaza",
+   "district_tc": "沙田區",
+   "number": 10,
+   "same_since": "2026-11-01T15:00",
+   "readings_since_then": 109,
+   "days_at_least": 54.0,
+   "last_other_number": {
+    "number": 118,
+    "at": "2026-09-01T03:00"
+   },
+   "highest_ever": 118,
+   "readings_with_a_number": 110,
+   "height_limit": null,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 2,
+    "highest": 2
+   }
+  },
+  {
+   "code": "tdstt11",
+   "name_tc": "鞍駿街",
+   "name_en": "On Chun Street",
+   "district_tc": "沙田區",
+   "number": 15,
+   "same_since": "2026-11-03T00:00",
+   "readings_since_then": 108,
+   "days_at_least": 52.6,
+   "last_other_number": {
+    "number": 199,
+    "at": "2026-11-01T15:00"
+   },
+   "highest_ever": 199,
+   "readings_with_a_number": 118,
+   "height_limit": 2.45,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 2,
+    "highest": 4
+   }
+  },
+  {
+   "code": "tdstt59",
+   "name_tc": "杯渡路停車場",
+   "name_en": "Pui To Road Car Park",
+   "district_tc": "屯門區",
+   "number": 28,
+   "same_since": "2026-11-03T00:00",
+   "readings_since_then": 108,
+   "days_at_least": 52.6,
+   "last_other_number": {
+    "number": 14,
+    "at": "2026-11-01T15:00"
+   },
+   "highest_ever": 28,
+   "readings_with_a_number": 117,
+   "height_limit": null,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 3,
+    "highest": 11
+   }
+  },
+  {
+   "code": "tdstt72",
+   "name_tc": "西市街停車場",
+   "name_en": "Sai See Street Car Park",
+   "district_tc": "中西區",
+   "number": 3,
+   "same_since": "2026-11-03T00:00",
+   "readings_since_then": 108,
+   "days_at_least": 52.6,
+   "last_other_number": {
+    "number": 4,
+    "at": "2026-11-01T15:00"
+   },
+   "highest_ever": 4,
+   "readings_with_a_number": 117,
+   "height_limit": null,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 3,
+    "highest": 6
+   }
+  },
+  {
+   "code": "tdstt75",
+   "name_tc": "博泉街停車場",
+   "name_en": "Pok Chuen Street Car Park",
+   "district_tc": "沙田區",
+   "number": 28,
+   "same_since": "2026-11-03T00:00",
+   "readings_since_then": 108,
+   "days_at_least": 52.6,
+   "last_other_number": {
+    "number": 29,
+    "at": "2026-11-01T15:00"
+   },
+   "highest_ever": 29,
+   "readings_with_a_number": 117,
+   "height_limit": null,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 2,
+    "highest": 9
+   }
+  },
+  {
+   "code": "tdstt69",
+   "name_tc": "置華里停車場",
+   "name_en": "Chi Wa Lane Car Park",
+   "district_tc": "北區",
+   "number": 30,
+   "same_since": "2026-11-03T00:00",
+   "readings_since_then": 108,
+   "days_at_least": 52.6,
+   "last_other_number": {
+    "number": 14,
+    "at": "2026-11-01T15:00"
+   },
+   "highest_ever": 30,
+   "readings_with_a_number": 114,
+   "height_limit": null,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 3,
+    "highest": 4
+   }
+  },
+  {
+   "code": "tdstt74",
+   "name_tc": "大水坑2號停車場",
+   "name_en": "Tai Shui Hang Car Park No.2",
+   "district_tc": "沙田區",
+   "number": 10,
+   "same_since": "2026-11-03T00:00",
+   "readings_since_then": 108,
+   "days_at_least": 52.6,
+   "last_other_number": {
+    "number": 0,
+    "at": "2026-11-01T15:00"
+   },
+   "highest_ever": 10,
+   "readings_with_a_number": 114,
+   "height_limit": null,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 2,
+    "highest": 5
+   }
+  },
+  {
+   "code": "tdc50p8",
+   "name_tc": "泓富廣場停車場",
+   "name_en": "Prosperity Place Car Park",
+   "district_tc": "觀塘區",
+   "number": 31,
+   "same_since": "2026-11-10T18:00",
+   "readings_since_then": 104,
+   "days_at_least": 44.9,
+   "last_other_number": {
+    "number": 18,
+    "at": "2026-11-09T12:00"
+   },
+   "highest_ever": 85,
+   "readings_with_a_number": 117,
+   "height_limit": null,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 3,
+    "highest": 3
+   }
+  },
+  {
+   "code": "tdstt100",
+   "name_tc": "海華路 (II) 停車場",
+   "name_en": "Hoi Wah Road (II) Car Park",
+   "district_tc": "屯門區",
+   "number": 10,
+   "same_since": "2026-12-13T18:00",
+   "readings_since_then": 51,
+   "days_at_least": 11.9,
+   "last_other_number": {
+    "number": 8,
+    "at": "2026-12-13T12:00"
+   },
+   "highest_ever": 56,
+   "readings_with_a_number": 118,
+   "height_limit": null,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 3,
+    "highest": 3
+   }
+  },
+  {
+   "code": "tdc9p3",
+   "name_tc": "大埔綜合大樓停車場",
+   "name_en": "Tai Po Complex Car Park",
+   "district_tc": "大埔區",
+   "number": 62,
+   "same_since": "2026-12-20T12:00",
+   "readings_since_then": 22,
+   "days_at_least": 5.1,
+   "last_other_number": {
+    "number": 0,
+    "at": "2026-12-20T06:00"
+   },
+   "highest_ever": 95,
+   "readings_with_a_number": 119,
+   "height_limit": 3.2,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 3,
+    "highest": 3
+   }
+  },
+  {
+   "code": "tdc6p14",
+   "name_tc": "彩虹邨停車場",
+   "name_en": "Choi Hung Estate Car Park",
+   "district_tc": "黃大仙區",
+   "number": 80,
+   "same_since": "2026-12-22T12:00",
+   "readings_since_then": 14,
+   "days_at_least": 3.1,
+   "last_other_number": {
+    "number": 82,
+    "at": "2026-12-22T06:00"
+   },
+   "highest_ever": 83,
+   "readings_with_a_number": 111,
+   "height_limit": 2.1,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 36,
+    "highest": 180
+   }
+  }
+ ],
+ "still_now_by_operator_code": {
+  "codes": {
+   "tdstt": 8,
+   "tdc74": 1,
+   "tdc242": 1,
+   "tdc16": 1,
+   "tdc50": 1,
+   "tdc9": 1,
+   "tdc6": 1
+  },
+  "note": "Car parks of one operator code can share one reason, so these are not separate cases. A code is no name: we blame nobody."
+ },
+ "private_cars_only": {
+  "light_goods_vehicles": {
+   "car_parks_with_an_entry": 60,
+   "with_a_number": 49
+  },
+  "note": "All counts here are numbers for private cars by the hour. By the Transport Department a van (客貨車) may use a space for private cars (Audit Commission Hong Kong, Report No. 72, chapter 1, April 2019, note 1). A single car park can have its own rule. Other light goods vehicles need their own number."
+ },
+ "own_top_now": [
+  {
+   "code": "tdc74p4",
+   "name_tc": "調景嶺體育館",
+   "name_en": "Tiu Keng Leng Sports Centre",
+   "district_tc": "西貢區",
+   "number": 8,
+   "same_since": "2026-12-24T12:00",
+   "readings_since_then": 6,
+   "days_at_least": 1.1,
+   "last_other_number": {
+    "number": 5,
+    "at": "2026-12-24T06:00"
+   },
+   "highest_ever": 8,
+   "readings_with_a_number": 118,
+   "height_limit": 2.45,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 3,
+    "highest": 4
+   }
+  },
+  {
+   "code": "tdc243p1",
+   "name_tc": "梨木樹(一)邨",
+   "name_en": "Lei Muk Shue (1) Estate Car Park",
+   "district_tc": "荃灣區",
+   "number": 1,
+   "same_since": "2026-11-07T12:00",
+   "readings_since_then": 81,
+   "days_at_least": 48.1,
+   "last_other_number": {
+    "number": 0,
+    "at": "2026-11-04T12:00"
+   },
+   "highest_ever": 1,
+   "readings_with_a_number": 86,
+   "height_limit": null,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 60,
+    "highest": 331
+   }
+  },
+  {
+   "code": "tdc81p5",
+   "name_tc": "青衣運動場及游泳池停車場",
+   "name_en": "Tsing Yi Sports Ground and Swimming Pool Car Park",
+   "district_tc": "葵青區",
+   "number": 25,
+   "same_since": "2026-12-24T12:00",
+   "readings_since_then": 6,
+   "days_at_least": 1.1,
+   "last_other_number": {
+    "number": 17,
+    "at": "2026-12-24T06:00"
+   },
+   "highest_ever": 25,
+   "readings_with_a_number": 118,
+   "height_limit": 3.8,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 2,
+    "highest": 4
+   }
+  },
+  {
+   "code": "tdc383p1",
+   "name_tc": "城門谷運動場停車場",
+   "name_en": "Shing Mun Valley Sports Ground Car Park",
+   "district_tc": "荃灣區",
+   "number": 28,
+   "same_since": "2026-12-21T00:00",
+   "readings_since_then": 20,
+   "days_at_least": 4.6,
+   "last_other_number": {
+    "number": 22,
+    "at": "2026-12-20T18:00"
+   },
+   "highest_ever": 28,
+   "readings_with_a_number": 110,
+   "height_limit": 3.8,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 2,
+    "highest": 4
+   }
+  },
+  {
+   "code": "tdc104p1",
+   "name_tc": "白田邨（瑞田樓）停車場",
+   "name_en": "Pak Tin Estate (Shui Tin House) Carpark",
+   "district_tc": "深水埗區",
+   "number": 2,
+   "same_since": "2026-12-17T18:00",
+   "readings_since_then": 33,
+   "days_at_least": 7.9,
+   "last_other_number": {
+    "number": 1,
+    "at": "2026-12-17T12:00"
+   },
+   "highest_ever": 2,
+   "readings_with_a_number": 109,
+   "height_limit": null,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 59,
+    "highest": 306
+   }
+  },
+  {
+   "code": "tdc386p1",
+   "name_tc": "朗天苑室內停車場",
+   "name_en": "Long Tin Court Carpark",
+   "district_tc": "元朗區",
+   "number": 238,
+   "same_since": "2026-12-23T06:00",
+   "readings_since_then": 11,
+   "days_at_least": 2.4,
+   "last_other_number": {
+    "number": 16,
+    "at": "2026-12-23T00:00"
+   },
+   "highest_ever": 238,
+   "readings_with_a_number": 101,
+   "height_limit": 2.45,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 3,
+    "highest": 3
+   }
+  },
+  {
+   "code": "tdc336p1",
+   "name_tc": "The ANGLE 停車場",
+   "name_en": "The ANGLE Car Park",
+   "district_tc": "觀塘區",
+   "number": 150,
+   "same_since": "2026-12-22T18:00",
+   "readings_since_then": 13,
+   "days_at_least": 2.9,
+   "last_other_number": {
+    "number": 145,
+    "at": "2026-12-22T12:00"
+   },
+   "highest_ever": 150,
+   "readings_with_a_number": 112,
+   "height_limit": 2.4,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 2,
+    "highest": 2
+   }
+  }
+ ],
+ "changed_together": {
+  "other_number_at": "2026-11-01T15:00",
+  "same_since": "2026-11-03T00:00",
+  "readings_since_then": 108,
+  "car_parks": [
+   {
+    "code": "tdstt71",
+    "name_tc": "豐業街停車場",
+    "name_en": "Fung Yip Street Car Park",
+    "before": 9,
+    "since": 0
+   },
+   {
+    "code": "tdstt11",
+    "name_tc": "鞍駿街",
+    "name_en": "On Chun Street",
+    "before": 199,
+    "since": 15
+   },
+   {
+    "code": "tdstt59",
+    "name_tc": "杯渡路停車場",
+    "name_en": "Pui To Road Car Park",
+    "before": 14,
+    "since": 28
+   },
+   {
+    "code": "tdstt72",
+    "name_tc": "西市街停車場",
+    "name_en": "Sai See Street Car Park",
+    "before": 4,
+    "since": 3
+   },
+   {
+    "code": "tdstt75",
+    "name_tc": "博泉街停車場",
+    "name_en": "Pok Chuen Street Car Park",
+    "before": 29,
+    "since": 28
+   },
+   {
+    "code": "tdstt69",
+    "name_tc": "置華里停車場",
+    "name_en": "Chi Wa Lane Car Park",
+    "before": 14,
+    "since": 30
+   },
+   {
+    "code": "tdstt74",
+    "name_tc": "大水坑2號停車場",
+    "name_en": "Tai Shui Hang Car Park No.2",
+    "before": 0,
+    "since": 10
+   }
+  ],
+  "note": "The code tdstt seems to stand for car parks on short-term tenancy sites. We do not know what happened between the two readings. A change of tenant or of the way of counting is possible."
+ },
+ "same_in_every_reading_of_28_days": {
+  "rule": "a number in at least 90 percent of the readings, and always the same one",
+  "above_0_outside_the_two_caps": 11,
+  "at_a_cap": 76,
+  "zero": 8,
+  "readings": 102
+ },
+ "zero": {
+  "never_above_0_in_28_days": [
+   "和宜合道運動場",
+   "富泰停車場",
+   "富蝶邨二期停車場",
+   "清河邨停車場",
+   "翠灣停車場",
+   "葵涌運動場",
+   "葵盛游泳池停車場",
+   "豐業街停車場"
+  ],
+  "note": "By the data specification 0 means full. A car park can really be full for weeks."
+ },
+ "no_number_in_28_days": {
+  "count": 77,
+  "of": 566,
+  "percent": 13.6
+ },
+ "heights": {
+  "listed": {
+   "count": 378,
+   "of": 566,
+   "percent": 66.8
+  },
+  "below_2_00_m": 56,
+  "exactly_2_00_m": 72,
+  "note": "For 50 of them the field says 0 and the limit stands in the text beside it. src/pack.py reads both."
+ },
+ "rule_check": {
+  "question": "If the rule names a number at 12:00, is it the same 24 hours later?",
+  "days": 22,
+  "from": "2026-12-03T12:00",
+  "to": "2026-12-24T12:00",
+  "note": "One case = one car park on one day, so the same car park comes back on many days.",
+  "still": {
+   "same_one_day_later": {
+    "count": 323,
+    "of": 342,
+    "percent": 94.4
+   },
+   "same_in_all_four_readings_of_the_next_day": {
+    "count": 316,
+    "of": 342,
+    "percent": 92.4
+   },
+   "different_car_parks": 26,
+   "left_out_because_no_number_a_day_later": 4
+  },
+  "own_top": {
+   "same_one_day_later": {
+    "count": 158,
+    "of": 180,
+    "percent": 87.8
+   },
+   "same_in_all_four_readings_of_the_next_day": {
+    "count": 137,
+    "of": 180,
+    "percent": 76.1
+   },
+   "different_car_parks": 20,
+   "left_out_because_no_number_a_day_later": 4
+  },
+  "cap_30": {
+   "same_one_day_later": {
+    "count": 2065,
+    "of": 2114,
+    "percent": 97.7
+   },
+   "same_in_all_four_readings_of_the_next_day": {
+    "count": 2023,
+    "of": 2114,
+    "percent": 95.7
+   },
+   "different_car_parks": 110,
+   "left_out_because_no_number_a_day_later": 0
+  },
+  "cap_99": {
+   "same_one_day_later": {
+    "count": 109,
+    "of": 119,
+    "percent": 91.6
+   },
+   "same_in_all_four_readings_of_the_next_day": {
+    "count": 94,
+    "of": 119,
+    "percent": 79.0
+   },
+   "different_car_parks": 10,
+   "left_out_because_no_number_a_day_later": 0
+  },
+  "zero": {
+   "same_one_day_later": {
+    "count": 274,
+    "of": 285,
+    "percent": 96.1
+   },
+   "same_in_all_four_readings_of_the_next_day": {
+    "count": 259,
+    "of": 285,
+    "percent": 90.9
+   },
+   "different_car_parks": 28,
+   "left_out_because_no_number_a_day_later": 2
+  },
+  "moves": {
+   "same_one_day_later": {
+    "count": 1459,
+    "of": 7000,
+    "percent": 20.8
+   },
+   "same_in_all_four_readings_of_the_next_day": {
+    "count": 212,
+    "of": 7000,
+    "percent": 3.0
+   },
+   "different_car_parks": 381,
+   "left_out_because_no_number_a_day_later": 114
+  },
+  "moves_above_0_outside_the_caps": {
+   "same_one_day_later": {
+    "count": 585,
+    "of": 5077,
+    "percent": 11.5
+   },
+   "same_in_all_four_readings_of_the_next_day": {
+    "count": 65,
+    "of": 5077,
+    "percent": 1.3
+   },
+   "different_car_parks": 293,
+   "left_out_because_no_number_a_day_later": 99
+  },
+  "move_again": {
+   "still_on_the_first_day": 21,
+   "another_number_since_then": 10,
+   "days_watched": 22.1,
+   "car_parks_that_stood_still_at_any_reading_of_the_28_days": 38,
+   "another_number_later": 27
+  },
+  "beside_the_grid": {
+   "still": {
+    "count": 45,
+    "of": 46,
+    "percent": 97.8
+   },
+   "moves": {
+    "count": 185,
+    "of": 712,
+    "percent": 26.0
+   }
+  },
+  "still_per_day": [
+   [
+    "2026-12-03",
+    21,
+    122,
+    413,
+    263
+   ],
+   [
+    "2026-12-04",
+    17,
+    118,
+    405,
+    254
+   ],
+   [
+    "2026-12-05",
+    17,
+    111,
+    403,
+    251
+   ],
+   [
+    "2026-12-06",
+    20,
+    101,
+    390,
+    243
+   ],
+   [
+    "2026-12-07",
+    17,
+    94,
+    422,
+    271
+   ],
+   [
+    "2026-12-08",
+    15,
+    117,
+    408,
+    258
+   ],
+   [
+    "2026-12-09",
+    15,
+    115,
+    422,
+    270
+   ],
+   [
+    "2026-12-10",
+    15,
+    117,
+    414,
+    265
+   ],
+   [
+    "2026-12-11",
+    16,
+    113,
+    411,
+    261
+   ],
+   [
+    "2026-12-12",
+    15,
+    105,
+    407,
+    259
+   ],
+   [
+    "2026-12-13",
+    16,
+    103,
+    405,
+    259
+   ],
+   [
+    "2026-12-14",
+    13,
+    97,
+    405,
+    255
+   ],
+   [
+    "2026-12-15",
+    15,
+    113,
+    420,
+    270
+   ],
+   [
+    "2026-12-16",
+    14,
+    121,
+    417,
+    268
+   ],
+   [
+    "2026-12-17",
+    15,
+    116,
+    417,
+    269
+   ],
+   [
+    "2026-12-18",
+    15,
+    113,
+    416,
+    267
+   ],
+   [
+    "2026-12-19",
+    14,
+    112,
+    406,
+    258
+   ],
+   [
+    "2026-12-20",
+    14,
+    99,
+    398,
+    252
+   ],
+   [
+    "2026-12-21",
+    16,
+    93,
+    413,
+    265
+   ],
+   [
+    "2026-12-22",
+    16,
+    115,
+    413,
+    263
+   ],
+   [
+    "2026-12-23",
+    15,
+    106,
+    417,
+    268
+   ],
+   [
+    "2026-12-24",
+    15,
+    116,
+    413,
+    260
+   ]
+  ],
+  "still_per_day_columns": [
+   "day",
+   "still",
+   "own top or cap",
+   "numbers above 0",
+   "numbers above 0 outside the two caps"
+  ],
+  "still_per_day_percent_outside_the_two_caps": {
+   "lowest": 5.1,
+   "middle": 5.8,
+   "highest": 8.2
+  }
+ },
+ "driver": {
+  "places": "1000 of the 2322 different spots of schools and kindergartens in Hong Kong, drawn with seed 2026. They stand for places where people live and drivers stop. Education Bureau, DATA.GOV.HK, dataset \"School location and information\" (SCH_LOC_EDB.json), read on 25 December 2026",
+  "near_m": 400,
+  "van_m": 2.0,
+  "now": {
+   "time": "2026-12-25T14:34",
+   "places_with_a_car_park_of_the_feed_near": {
+    "count": 747,
+    "of": 1000,
+    "percent": 74.7
+   },
+   "places_without": {
+    "count": 253,
+    "of": 1000,
+    "percent": 25.3
+   },
+   "near_but_none_shows_a_number_above_0": {
+    "count": 83,
+    "of": 747,
+    "percent": 11.1
+   },
+   "near_and_nobody_gives_a_number": {
+    "count": 67,
+    "of": 747,
+    "percent": 9.0
+   },
+   "places_with_a_pick": 664,
+   "pick_still": {
+    "count": 20,
+    "of": 664,
+    "percent": 3.0
+   },
+   "pick_own_top_for_24_hours": {
+    "count": 13,
+    "of": 664,
+    "percent": 2.0
+   },
+   "pick_at_a_cap": {
+    "count": 264,
+    "of": 664,
+    "percent": 39.8
+   },
+   "pick_at_a_cap_for_24_hours": {
+    "count": 229,
+    "of": 664,
+    "percent": 34.5
+   },
+   "pick_too_low": {
+    "count": 94,
+    "of": 664,
+    "percent": 14.2
+   },
+   "pick_limit_exactly_2_m": {
+    "count": 126,
+    "of": 664,
+    "percent": 19.0
+   },
+   "pick_no_height_listed": {
+    "count": 137,
+    "of": 664,
+    "percent": 20.6
+   },
+   "pick_old_update_time": {
+    "count": 31,
+    "of": 664,
+    "percent": 4.7
+   },
+   "pick_not_compared": {
+    "count": 0,
+    "of": 664,
+    "percent": 0.0
+   },
+   "pick_still_or_too_low_or_tight_or_old": {
+    "count": 263,
+    "of": 664,
+    "percent": 39.6
+   },
+   "pick_still_or_below_2_m_or_old": {
+    "count": 137,
+    "of": 664,
+    "percent": 20.6
+   },
+   "pick_with_none_of_all_these": {
+    "count": 171,
+    "of": 664,
+    "percent": 25.8
+   },
+   "order_unknown_because_of_a_cap": {
+    "count": 273,
+    "of": 664,
+    "percent": 41.1
+   },
+   "after_a_still_too_low_or_old_pick": {
+    "another_one_within_400_m_passes_all_checks": {
+     "count": 78,
+     "of": 263,
+     "percent": 29.7
+    },
+    "another_one_passes_but_lists_no_height_limit": {
+     "count": 31,
+     "of": 263,
+     "percent": 11.8
+    }
+   },
+   "each_pick_once_first_reason_that_applies": {
+    "still": 20,
+    "too_low": 220,
+    "old_update_time": 23,
+    "at_a_cap": 103,
+    "no_height_listed": 114,
+    "own_top_for_24_hours": 13,
+    "not_compared": 0,
+    "nothing_found": 171
+   },
+   "the_still_picks": [
+    {
+     "code": "tdc6p14",
+     "name_tc": "彩虹邨停車場",
+     "number": 80,
+     "places": 6
+    },
+    {
+     "code": "tdc9p3",
+     "name_tc": "大埔綜合大樓停車場",
+     "number": 62,
+     "places": 5
+    },
+    {
+     "code": "tdc50p8",
+     "name_tc": "泓富廣場停車場",
+     "number": 31,
+     "places": 3
+    },
+    {
+     "code": "tdstt69",
+     "name_tc": "置華里停車場",
+     "number": 30,
+     "places": 3
+    },
+    {
+     "code": "tdstt59",
+     "name_tc": "杯渡路停車場",
+     "number": 28,
+     "places": 2
+    },
+    {
+     "code": "tdc16p575",
+     "name_tc": "希爾頓中心",
+     "number": 10,
+     "places": 1
+    }
+   ]
+  },
+  "percent_in_past_readings": {
+   "readings": 89,
+   "from": "2026-12-03T12:00",
+   "to": "2026-12-25T12:00",
+   "near_but_none_shows_a_number_above_0": {
+    "lowest": 8.2,
+    "middle": 10.7,
+    "highest": 15.0
+   },
+   "pick_still": {
+    "lowest": 0.3,
+    "middle": 1.9,
+    "highest": 4.5
+   },
+   "pick_own_top_for_24_hours": {
+    "lowest": 0.3,
+    "middle": 1.7,
+    "highest": 3.6
+   },
+   "pick_at_a_cap": {
+    "lowest": 36.6,
+    "middle": 44.9,
+    "highest": 49.3
+   },
+   "pick_at_a_cap_for_24_hours": {
+    "lowest": 22.5,
+    "middle": 35.3,
+    "highest": 40.0
+   },
+   "pick_too_low": {
+    "lowest": 13.0,
+    "middle": 15.7,
+    "highest": 17.4
+   },
+   "pick_limit_exactly_2_m": {
+    "lowest": 18.4,
+    "middle": 20.6,
+    "highest": 23.1
+   },
+   "pick_no_height_listed": {
+    "lowest": 16.3,
+    "middle": 19.9,
+    "highest": 23.8
+   },
+   "pick_old_update_time": {
+    "lowest": 3.2,
+    "middle": 6.2,
+    "highest": 12.0
+   },
+   "pick_not_compared": {
+    "lowest": 0.0,
+    "middle": 0.5,
+    "highest": 3.8
+   },
+   "pick_still_or_too_low_or_tight_or_old": {
+    "lowest": 38.2,
+    "middle": 41.8,
+    "highest": 48.0
+   },
+   "pick_still_or_below_2_m_or_old": {
+    "lowest": 18.5,
+    "middle": 22.0,
+    "highest": 28.1
+   },
+   "pick_with_none_of_all_these": {
+    "lowest": 19.5,
+    "middle": 23.2,
+    "highest": 29.1
+   },
+   "order_unknown_because_of_a_cap": {
+    "lowest": 36.5,
+    "middle": 43.7,
+    "highest": 46.7
+   }
+  },
+  "check": {
+   "car_park_near": 747,
+   "none_shows_a_number_above_0": 83,
+   "nobody_gives_a_number": 67,
+   "pick": 664
+  }
+ },
+ "next_step_after_a_biggest_number_that_fails": {
+  "wider_m": 800,
+  "another_one_within_400_m_passes": {
+   "count": 78,
+   "of": 263,
+   "percent": 29.7
+  },
+  "another_one_within_800_m_passes": {
+   "count": 91,
+   "of": 263,
+   "percent": 34.6
+  },
+  "only_one_without_a_listed_limit_within_800_m": {
+   "count": 53,
+   "of": 263,
+   "percent": 20.2
+  },
+  "nothing_within_800_m": {
+   "count": 41,
+   "of": 263,
+   "percent": 15.6
+  },
+  "another_one_passes_within_800_m": {
+   "count": 169,
+   "of": 263,
+   "percent": 64.3
+  }
+ },
+ "places_that_the_page_knows_by_name": {
+  "about": "The places of site/data/places.json: MTR stations, and about 120 places that we chose.",
+  "near_m": 400,
+  "van_m": 2.0,
+  "time": "2026-12-25T14:34",
+  "station": {
+   "one_passes": {
+    "count": 34,
+    "of": 97,
+    "percent": 35.1
+   },
+   "no_car_park_of_the_feed": {
+    "count": 20,
+    "of": 97,
+    "percent": 20.6
+   }
+  },
+  "place": {
+   "one_passes": {
+    "count": 30,
+    "of": 119,
+    "percent": 25.2
+   },
+   "no_car_park_of_the_feed": {
+    "count": 53,
+    "of": 119,
+    "percent": 44.5
+   }
+  },
+  "together": {
+   "one_passes": {
+    "count": 64,
+    "of": 216,
+    "percent": 29.6
+   },
+   "no_car_park_of_the_feed": {
+    "count": 73,
+    "of": 216,
+    "percent": 33.8
+   }
+  }
+ },
+ "driver_from_the_car_parks_themselves": {
+  "places": "the 566 car parks of the feed, each as a place where a driver stands",
+  "near_m": 400,
+  "van_m": 2.0,
+  "now": {
+   "time": "2026-12-25T14:34",
+   "places_with_a_car_park_of_the_feed_near": {
+    "count": 566,
+    "of": 566,
+    "percent": 100.0
+   },
+   "places_without": {
+    "count": 0,
+    "of": 566,
+    "percent": 0.0
+   },
+   "near_but_none_shows_a_number_above_0": {
+    "count": 55,
+    "of": 566,
+    "percent": 9.7
+   },
+   "near_and_nobody_gives_a_number": {
+    "count": 40,
+    "of": 566,
+    "percent": 7.1
+   },
+   "places_with_a_pick": 511,
+   "pick_still": {
+    "count": 25,
+    "of": 511,
+    "percent": 4.9
+   },
+   "pick_own_top_for_24_hours": {
+    "count": 11,
+    "of": 511,
+    "percent": 2.2
+   },
+   "pick_at_a_cap": {
+    "count": 169,
+    "of": 511,
+    "percent": 33.1
+   },
+   "pick_at_a_cap_for_24_hours": {
+    "count": 147,
+    "of": 511,
+    "percent": 28.8
+   },
+   "pick_too_low": {
+    "count": 54,
+    "of": 511,
+    "percent": 10.6
+   },
+   "pick_limit_exactly_2_m": {
+    "count": 87,
+    "of": 511,
+    "percent": 17.0
+   },
+   "pick_no_height_listed": {
+    "count": 140,
+    "of": 511,
+    "percent": 27.4
+   },
+   "pick_old_update_time": {
+    "count": 24,
+    "of": 511,
+    "percent": 4.7
+   },
+   "pick_not_compared": {
+    "count": 0,
+    "of": 511,
+    "percent": 0.0
+   },
+   "pick_still_or_too_low_or_tight_or_old": {
+    "count": 184,
+    "of": 511,
+    "percent": 36.0
+   },
+   "pick_still_or_below_2_m_or_old": {
+    "count": 97,
+    "of": 511,
+    "percent": 19.0
+   },
+   "pick_with_none_of_all_these": {
+    "count": 134,
+    "of": 511,
+    "percent": 26.2
+   },
+   "order_unknown_because_of_a_cap": {
+    "count": 215,
+    "of": 511,
+    "percent": 42.1
+   },
+   "after_a_still_too_low_or_old_pick": {
+    "another_one_within_400_m_passes_all_checks": {
+     "count": 81,
+     "of": 184,
+     "percent": 44.0
+    },
+    "another_one_passes_but_lists_no_height_limit": {
+     "count": 23,
+     "of": 184,
+     "percent": 12.5
+    }
+   },
+   "each_pick_once_first_reason_that_applies": {
+    "still": 25,
+    "too_low": 141,
+    "old_update_time": 18,
+    "at_a_cap": 75,
+    "no_height_listed": 107,
+    "own_top_for_24_hours": 11,
+    "not_compared": 0,
+    "nothing_found": 134
+   },
+   "the_still_picks": [
+    {
+     "code": "tdc6p14",
+     "name_tc": "彩虹邨停車場",
+     "number": 80,
+     "places": 4
+    },
+    {
+     "code": "tdstt59",
+     "name_tc": "杯渡路停車場",
+     "number": 28,
+     "places": 4
+    },
+    {
+     "code": "tdc16p575",
+     "name_tc": "希爾頓中心",
+     "number": 10,
+     "places": 4
+    },
+    {
+     "code": "tdc9p3",
+     "name_tc": "大埔綜合大樓停車場",
+     "number": 62,
+     "places": 3
+    },
+    {
+     "code": "tdc50p8",
+     "name_tc": "泓富廣場停車場",
+     "number": 31,
+     "places": 3
+    },
+    {
+     "code": "tdstt69",
+     "name_tc": "置華里停車場",
+     "number": 30,
+     "places": 2
+    },
+    {
+     "code": "tdstt72",
+     "name_tc": "西市街停車場",
+     "number": 3,
+     "places": 1
+    },
+    {
+     "code": "tdstt75",
+     "name_tc": "博泉街停車場",
+     "number": 28,
+     "places": 1
+    },
+    {
+     "code": "tdstt100",
+     "name_tc": "海華路 (II) 停車場",
+     "number": 10,
+     "places": 1
+    },
+    {
+     "code": "tdstt119",
+     "name_tc": "梅窩銀樹街",
+     "number": 10,
+     "places": 1
+    },
+    {
+     "code": "tdstt74",
+     "name_tc": "大水坑2號停車場",
+     "number": 10,
+     "places": 1
+    }
+   ]
+  },
+  "percent_in_past_readings": {
+   "readings": 89,
+   "from": "2026-12-03T12:00",
+   "to": "2026-12-25T12:00",
+   "near_but_none_shows_a_number_above_0": {
+    "lowest": 7.2,
+    "middle": 8.7,
+    "highest": 10.8
+   },
+   "pick_still": {
+    "lowest": 1.0,
+    "middle": 2.7,
+    "highest": 6.2
+   },
+   "pick_own_top_for_24_hours": {
+    "lowest": 0.2,
+    "middle": 2.1,
+    "highest": 4.1
+   },
+   "pick_at_a_cap": {
+    "lowest": 30.9,
+    "middle": 38.5,
+    "highest": 42.1
+   },
+   "pick_at_a_cap_for_24_hours": {
+    "lowest": 22.1,
+    "middle": 30.0,
+    "highest": 35.9
+   },
+   "pick_too_low": {
+    "lowest": 10.0,
+    "middle": 12.7,
+    "highest": 15.0
+   },
+   "pick_limit_exactly_2_m": {
+    "lowest": 14.6,
+    "middle": 16.6,
+    "highest": 19.3
+   },
+   "pick_no_height_listed": {
+    "lowest": 23.7,
+    "middle": 25.6,
+    "highest": 31.0
+   },
+   "pick_old_update_time": {
+    "lowest": 2.9,
+    "middle": 4.7,
+    "highest": 9.1
+   },
+   "pick_not_compared": {
+    "lowest": 0.0,
+    "middle": 0.4,
+    "highest": 3.1
+   },
+   "pick_still_or_too_low_or_tight_or_old": {
+    "lowest": 32.3,
+    "middle": 35.1,
+    "highest": 39.6
+   },
+   "pick_still_or_below_2_m_or_old": {
+    "lowest": 15.0,
+    "middle": 18.4,
+    "highest": 23.6
+   },
+   "pick_with_none_of_all_these": {
+    "lowest": 20.6,
+    "middle": 24.1,
+    "highest": 27.9
+   },
+   "order_unknown_because_of_a_cap": {
+    "lowest": 37.1,
+    "middle": 45.0,
+    "highest": 49.2
+   }
+  },
+  "check": {
+   "car_park_near": 566,
+   "none_shows_a_number_above_0": 55,
+   "nobody_gives_a_number": 40,
+   "pick": 511
+  }
+ },
+ "examples": [
+  {
+   "code": "tdstt11",
+   "name_tc": "鞍駿街",
+   "name_en": "On Chun Street",
+   "district_tc": "沙田區",
+   "number": 15,
+   "same_since": "2026-11-03T00:00",
+   "readings_since_then": 108,
+   "days_at_least": 52.6,
+   "last_other_number": {
+    "number": 199,
+    "at": "2026-11-01T15:00"
+   },
+   "highest_ever": 199,
+   "readings_with_a_number": 118,
+   "height_limit": 2.45,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 2,
+    "highest": 4
+   },
+   "group_now": "still",
+   "all_numbers": [
+    [
+     180,
+     "2024-07-01T12:00",
+     "2024-07-01T12:00",
+     1
+    ],
+    [
+     195,
+     "2024-12-01T12:00",
+     "2024-12-01T12:00",
+     1
+    ],
+    [
+     181,
+     "2025-04-01T12:00",
+     "2025-04-01T12:00",
+     1
+    ],
+    [
+     96,
+     "2025-07-01T12:00",
+     "2025-07-01T12:00",
+     1
+    ],
+    [
+     179,
+     "2025-09-01T12:00",
+     "2025-09-01T12:00",
+     1
+    ],
+    [
+     192,
+     "2025-11-01T12:00",
+     "2025-11-01T12:00",
+     1
+    ],
+    [
+     178,
+     "2026-03-01T15:00",
+     "2026-03-01T15:00",
+     1
+    ],
+    [
+     164,
+     "2026-06-01T15:00",
+     "2026-06-01T15:00",
+     1
+    ],
+    [
+     188,
+     "2026-09-01T03:00",
+     "2026-09-01T03:00",
+     1
+    ],
+    [
+     199,
+     "2026-11-01T15:00",
+     "2026-11-01T15:00",
+     1
+    ],
+    [
+     15,
+     "2026-11-03T00:00",
+     "2026-12-25T14:34",
+     108
+    ]
+   ]
+  },
+  {
+   "code": "tdc50p8",
+   "name_tc": "泓富廣場停車場",
+   "name_en": "Prosperity Place Car Park",
+   "district_tc": "觀塘區",
+   "number": 31,
+   "same_since": "2026-11-10T18:00",
+   "readings_since_then": 104,
+   "days_at_least": 44.9,
+   "last_other_number": {
+    "number": 18,
+    "at": "2026-11-09T12:00"
+   },
+   "highest_ever": 85,
+   "readings_with_a_number": 117,
+   "height_limit": null,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 3,
+    "highest": 3
+   },
+   "group_now": "still",
+   "all_numbers": [
+    [
+     73,
+     "2024-07-01T12:00",
+     "2024-07-01T12:00",
+     1
+    ],
+    [
+     85,
+     "2025-04-01T12:00",
+     "2025-04-01T12:00",
+     1
+    ],
+    [
+     77,
+     "2025-07-01T12:00",
+     "2025-07-01T12:00",
+     1
+    ],
+    [
+     1,
+     "2025-11-01T12:00",
+     "2025-11-01T12:00",
+     1
+    ],
+    [
+     33,
+     "2025-12-26T03:00",
+     "2025-12-26T03:00",
+     1
+    ],
+    [
+     3,
+     "2026-03-01T15:00",
+     "2026-03-01T15:00",
+     1
+    ],
+    [
+     12,
+     "2026-06-01T15:00",
+     "2026-06-01T15:00",
+     1
+    ],
+    [
+     36,
+     "2026-09-01T03:00",
+     "2026-09-01T03:00",
+     1
+    ],
+    [
+     5,
+     "2026-11-01T15:00",
+     "2026-11-01T15:00",
+     1
+    ],
+    [
+     33,
+     "2026-11-03T00:00",
+     "2026-11-03T00:00",
+     1
+    ],
+    [
+     26,
+     "2026-11-04T12:00",
+     "2026-11-04T12:00",
+     1
+    ],
+    [
+     19,
+     "2026-11-07T12:00",
+     "2026-11-07T12:00",
+     1
+    ],
+    [
+     18,
+     "2026-11-09T12:00",
+     "2026-11-09T12:00",
+     1
+    ],
+    [
+     31,
+     "2026-11-10T18:00",
+     "2026-12-25T14:34",
+     104
+    ]
+   ]
+  },
+  {
+   "code": "tdc74p13",
+   "name_tc": "廣福公園停車場",
+   "name_en": "Kwong Fuk Park",
+   "district_tc": "大埔區",
+   "number": 29,
+   "same_since": "2024-07-01T12:00",
+   "readings_since_then": 115,
+   "days_at_least": 907.1,
+   "last_other_number": null,
+   "highest_ever": 29,
+   "readings_with_a_number": 115,
+   "height_limit": 2.45,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 3,
+    "highest": 55
+   },
+   "group_now": "still",
+   "all_numbers": [
+    [
+     29,
+     "2024-07-01T12:00",
+     "2026-12-25T14:34",
+     115
+    ]
+   ]
+  },
+  {
+   "code": "tdstt72",
+   "name_tc": "西市街停車場",
+   "name_en": "Sai See Street Car Park",
+   "district_tc": "中西區",
+   "number": 3,
+   "same_since": "2026-11-03T00:00",
+   "readings_since_then": 108,
+   "days_at_least": 52.6,
+   "last_other_number": {
+    "number": 4,
+    "at": "2026-11-01T15:00"
+   },
+   "highest_ever": 4,
+   "readings_with_a_number": 117,
+   "height_limit": null,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 3,
+    "highest": 6
+   },
+   "group_now": "still",
+   "all_numbers": [
+    [
+     0,
+     "2024-07-01T12:00",
+     "2026-09-01T03:00",
+     8
+    ],
+    [
+     4,
+     "2026-11-01T15:00",
+     "2026-11-01T15:00",
+     1
+    ],
+    [
+     3,
+     "2026-11-03T00:00",
+     "2026-12-25T14:34",
+     108
+    ]
+   ]
+  },
+  {
+   "code": "tdc14p4239",
+   "name_tc": "天盛A停車場",
+   "name_en": "Tin Shing Car Park A",
+   "district_tc": "元朗區",
+   "number": 30,
+   "same_since": "2026-03-01T15:00",
+   "readings_since_then": 112,
+   "days_at_least": 299.0,
+   "last_other_number": null,
+   "highest_ever": 30,
+   "readings_with_a_number": 112,
+   "height_limit": 2.4,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 2,
+    "highest": 2
+   },
+   "group_now": "cap_30",
+   "all_numbers": [
+    [
+     30,
+     "2026-03-01T15:00",
+     "2026-12-25T14:34",
+     112
+    ]
+   ]
+  },
+  {
+   "code": "tdc279p1",
+   "name_tc": "新城市廣場一期停車場",
+   "name_en": "New Town Plaza I",
+   "district_tc": "沙田區",
+   "number": 0,
+   "same_since": "2026-12-25T12:00",
+   "readings_since_then": 2,
+   "days_at_least": 0.1,
+   "last_other_number": {
+    "number": 99,
+    "at": "2026-12-25T06:00"
+   },
+   "highest_ever": 99,
+   "readings_with_a_number": 113,
+   "height_limit": 1.95,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 2,
+    "highest": 2
+   },
+   "group_now": "moves",
+   "all_numbers": [
+    [
+     99,
+     "2025-12-26T03:00",
+     "2025-12-26T03:00",
+     1
+    ],
+    [
+     0,
+     "2026-03-01T15:00",
+     "2026-03-01T15:00",
+     1
+    ],
+    [
+     86,
+     "2026-06-01T15:00",
+     "2026-06-01T15:00",
+     1
+    ],
+    [
+     99,
+     "2026-09-01T03:00",
+     "2026-09-01T03:00",
+     1
+    ],
+    [
+     0,
+     "2026-11-01T15:00",
+     "2026-11-01T15:00",
+     1
+    ],
+    [
+     99,
+     "2026-11-03T00:00",
+     "2026-11-04T12:00",
+     2
+    ],
+    [
+     48,
+     "2026-11-07T12:00",
+     "2026-11-07T12:00",
+     1
+    ],
+    [
+     99,
+     "2026-11-09T12:00",
+     "2026-11-09T12:00",
+     1
+    ],
+    [
+     75,
+     "2026-11-10T18:00",
+     "2026-11-10T18:00",
+     1
+    ],
+    [
+     2,
+     "2026-11-14T12:00",
+     "2026-11-14T12:00",
+     1
+    ],
+    [
+     99,
+     "2026-11-27T12:00",
+     "2026-11-27T12:00",
+     1
+    ],
+    [
+     0,
+     "2026-11-28T18:00",
+     "2026-11-28T18:00",
+     1
+    ],
+    [
+     99,
+     "2026-11-29T06:00",
+     "2026-12-04T12:00",
+     12
+    ],
+    [
+     0,
+     "2026-12-04T18:00",
+     "2026-12-04T18:00",
+     1
+    ],
+    [
+     99,
+     "2026-12-05T00:00",
+     "2026-12-05T06:00",
+     2
+    ],
+    [
+     18,
+     "2026-12-05T12:00",
+     "2026-12-05T12:00",
+     1
+    ],
+    [
+     0,
+     "2026-12-05T18:00",
+     "2026-12-05T18:00",
+     1
+    ],
+    [
+     99,
+     "2026-12-06T00:00",
+     "2026-12-06T06:00",
+     2
+    ],
+    [
+     0,
+     "2026-12-06T12:00",
+     "2026-12-06T18:00",
+     2
+    ],
+    [
+     99,
+     "2026-12-07T00:00",
+     "2026-12-07T12:00",
+     3
+    ],
+    [
+     84,
+     "2026-12-07T18:00",
+     "2026-12-07T18:00",
+     1
+    ],
+    [
+     99,
+     "2026-12-08T00:00",
+     "2026-12-08T12:00",
+     3
+    ],
+    [
+     79,
+     "2026-12-08T18:00",
+     "2026-12-08T18:00",
+     1
+    ],
+    [
+     99,
+     "2026-12-09T00:00",
+     "2026-12-09T12:00",
+     3
+    ],
+    [
+     67,
+     "2026-12-09T18:00",
+     "2026-12-09T18:00",
+     1
+    ],
+    [
+     99,
+     "2026-12-10T00:00",
+     "2026-12-10T12:00",
+     3
+    ],
+    [
+     87,
+     "2026-12-10T18:00",
+     "2026-12-10T18:00",
+     1
+    ],
+    [
+     99,
+     "2026-12-11T00:00",
+     "2026-12-11T12:00",
+     3
+    ],
+    [
+     0,
+     "2026-12-11T15:00",
+     "2026-12-11T18:00",
+     2
+    ],
+    [
+     99,
+     "2026-12-12T00:00",
+     "2026-12-12T06:00",
+     2
+    ],
+    [
+     9,
+     "2026-12-12T12:00",
+     "2026-12-12T12:00",
+     1
+    ],
+    [
+     0,
+     "2026-12-12T18:00",
+     "2026-12-12T18:00",
+     1
+    ],
+    [
+     99,
+     "2026-12-13T00:00",
+     "2026-12-13T06:00",
+     2
+    ],
+    [
+     0,
+     "2026-12-13T12:00",
+     "2026-12-13T18:00",
+     2
+    ],
+    [
+     99,
+     "2026-12-14T00:00",
+     "2026-12-14T12:00",
+     3
+    ],
+    [
+     82,
+     "2026-12-14T18:00",
+     "2026-12-14T18:00",
+     1
+    ],
+    [
+     99,
+     "2026-12-15T00:00",
+     "2026-12-16T12:00",
+     7
+    ],
+    [
+     16,
+     "2026-12-16T18:00",
+     "2026-12-16T18:00",
+     1
+    ],
+    [
+     99,
+     "2026-12-17T00:00",
+     "2026-12-17T12:00",
+     3
+    ],
+    [
+     38,
+     "2026-12-17T18:00",
+     "2026-12-17T18:00",
+     1
+    ],
+    [
+     99,
+     "2026-12-18T00:00",
+     "2026-12-18T12:00",
+     4
+    ],
+    [
+     0,
+     "2026-12-18T15:00",
+     "2026-12-18T18:00",
+     2
+    ],
+    [
+     99,
+     "2026-12-19T00:00",
+     "2026-12-19T06:00",
+     2
+    ],
+    [
+     0,
+     "2026-12-19T12:00",
+     "2026-12-19T18:00",
+     2
+    ],
+    [
+     99,
+     "2026-12-20T00:00",
+     "2026-12-20T06:00",
+     2
+    ],
+    [
+     0,
+     "2026-12-20T12:00",
+     "2026-12-20T18:00",
+     2
+    ],
+    [
+     99,
+     "2026-12-21T00:00",
+     "2026-12-21T12:00",
+     3
+    ],
+    [
+     0,
+     "2026-12-21T18:00",
+     "2026-12-21T18:00",
+     1
+    ],
+    [
+     99,
+     "2026-12-22T00:00",
+     "2026-12-22T06:00",
+     2
+    ],
+    [
+     67,
+     "2026-12-22T12:00",
+     "2026-12-22T12:00",
+     1
+    ],
+    [
+     0,
+     "2026-12-22T18:00",
+     "2026-12-22T18:00",
+     1
+    ],
+    [
+     99,
+     "2026-12-23T00:00",
+     "2026-12-23T12:00",
+     3
+    ],
+    [
+     0,
+     "2026-12-23T18:00",
+     "2026-12-23T18:00",
+     1
+    ],
+    [
+     99,
+     "2026-12-24T00:00",
+     "2026-12-24T06:00",
+     2
+    ],
+    [
+     44,
+     "2026-12-24T12:00",
+     "2026-12-24T12:00",
+     1
+    ],
+    [
+     0,
+     "2026-12-24T18:00",
+     "2026-12-24T18:00",
+     1
+    ],
+    [
+     99,
+     "2026-12-25T00:00",
+     "2026-12-25T06:00",
+     2
+    ],
+    [
+     0,
+     "2026-12-25T12:00",
+     "2026-12-25T14:34",
+     2
+    ]
+   ]
+  },
+  {
+   "code": "tdc6p14",
+   "name_tc": "彩虹邨停車場",
+   "name_en": "Choi Hung Estate Car Park",
+   "district_tc": "黃大仙區",
+   "number": 80,
+   "same_since": "2026-12-22T12:00",
+   "readings_since_then": 14,
+   "days_at_least": 3.1,
+   "last_other_number": {
+    "number": 82,
+    "at": "2026-12-22T06:00"
+   },
+   "highest_ever": 83,
+   "readings_with_a_number": 111,
+   "height_limit": 2.1,
+   "age_of_update_time_minutes_last_28_days": {
+    "middle": 36,
+    "highest": 180
+   },
+   "group_now": "still",
+   "all_numbers": [
+    [
+     80,
+     "2026-06-01T15:00",
+     "2026-12-08T18:00",
+     40
+    ],
+    [
+     81,
+     "2026-12-09T00:00",
+     "2026-12-09T00:00",
+     1
+    ],
+    [
+     80,
+     "2026-12-09T06:00",
+     "2026-12-16T18:00",
+     32
+    ],
+    [
+     82,
+     "2026-12-17T00:00",
+     "2026-12-17T00:00",
+     1
+    ],
+    [
+     83,
+     "2026-12-17T06:00",
+     "2026-12-17T06:00",
+     1
+    ],
+    [
+     80,
+     "2026-12-17T12:00",
+     "2026-12-21T18:00",
+     20
+    ],
+    [
+     81,
+     "2026-12-22T00:00",
+     "2026-12-22T00:00",
+     1
+    ],
+    [
+     82,
+     "2026-12-22T06:00",
+     "2026-12-22T06:00",
+     1
+    ],
+    [
+     80,
+     "2026-12-22T12:00",
+     "2026-12-25T14:34",
+     14
+    ]
+   ]
+  }
+ ],
+ "cannot_be_known": [
+  "Why a number stands still, and whether it is right.",
+  "How many spaces are free above a cap. A capped number that never leaves its cap may count well or may stand still: the feed cannot show the difference.",
+  "How many spaces a car park has. The feed has no total, so we cannot see \"all spaces free\" and cannot judge small car parks.",
+  "Whether the spaces are for visitors or for monthly users at this moment, and most opening hours.",
+  "The height limit of the car parks that list none.",
+  "What happened between two readings. They are six hours apart in December and weeks or months apart before.",
+  "Car parks that do not take part in the feed."
+ ]
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+  <head>
+    <meta charset="utf-8">
+    <!-- Only our own scripts run here, because an AI key can lie in this site's storage. The provider of the AI model is the visitor's choice, so any https address may be asked. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Still Counting 香港版：出發前，先查清楚車位數字</title>
+    <meta name="description" content="香港停車場的實時空位數字，更新時間可以很新，數字卻一直不變。這一頁先查數字、限高和更新時間，再告訴司機去哪裏。">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Still Counting 香港版：出發前，先查清楚車位數字">
+    <meta property="og:description" content="顯示31個空位，就可以去嗎？這一頁先查數字、限高和更新時間，再告訴司機去哪裏。">
+    <meta property="og:image" content="https://luoaini1213.github.io/still-counting-hk/img/card.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#26282c">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/still-counting-stencil.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <link rel="modulepreload" href="js/main.js">
+    <link rel="modulepreload" href="js/page.js">
+    <link rel="modulepreload" href="js/feed.js">
+    <link rel="modulepreload" href="js/rules.js">
+    <link rel="modulepreload" href="js/texts.js">
+    <link rel="modulepreload" href="js/time.js">
+    <link rel="modulepreload" href="js/draw.js">
+    <link rel="modulepreload" href="js/read.js">
+    <link rel="modulepreload" href="js/places.js">
+    <link rel="preload" href="data/record.json" as="fetch" crossorigin>
+    <link rel="preload" href="data/carparks.json" as="fetch" crossorigin>
+    <script type="module" src="js/main.js"></script>
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#bays" data-zh="去車位" data-en="Go to the bays">去車位</a>
+
+    <header class="top asphalt">
+      <div class="wrap top-row">
+        <a class="brand" href="./">
+          <svg viewBox="0 0 46 24" aria-hidden="true" focusable="false"><path d="M1 12h22l4-9 6 18 5-13 2 4h5"/></svg>
+          <span>Still Counting</span><small data-zh="香港" data-en="HK">香港</small>
+        </a>
+        <nav>
+          <a href="#trip" data-zh="講一句" data-en="Say it">講一句</a>
+          <a href="#how" data-zh="怎樣查" data-en="How it checks">怎樣查</a>
+          <button type="button" id="lang" lang="en">English</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="lot asphalt" aria-labelledby="question">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <h1 id="question">顯示31個空位，就可以去嗎？</h1>
+              <p class="moment"><span class="switch"><button type="button" id="mode-live" aria-pressed="true">現在</button><button type="button" id="mode-saved" aria-pressed="false">12月25日 14:34</button></span> <span id="moment" role="status">正在讀取運輸署的數字</span></p>
+            </div>
+            <div class="say beside">
+              <button type="button" data-say="0"></button>
+              <p data-zh="按一下，行程就排好。不用金鑰；有金鑰，AI 智能體聽你自己的話。" data-en="Press it and the stops are planned. No key needed. With a key, an AI agent takes your own words.">按一下，行程就排好。不用金鑰；有金鑰，AI 智能體聽你自己的話。</p>
+            </div>
+          </div>
+
+          <form id="wishes" class="wishes" novalidate autocomplete="off">
+            <div class="field field-place">
+              <label for="place" data-zh="地點" data-en="Place">地點</label>
+              <input id="place" type="text" maxlength="80" role="combobox" aria-expanded="false" aria-controls="place-list" aria-autocomplete="list" spellcheck="false" enterkeyhint="search">
+              <div id="place-box" class="suggest" hidden>
+                <ul id="place-list" role="listbox" aria-label="地點" data-zh-label="地點" data-en-label="Places"></ul>
+                <div id="place-more"></div>
+              </div>
+            </div>
+            <div class="field field-height">
+              <label for="height" data-zh="車高" data-en="Car height">車高</label>
+              <button type="button" id="lower">−</button>
+              <span class="unit"><input id="height" type="text" inputmode="decimal" maxlength="5" value="2.00"><span aria-hidden="true" data-zh="米" data-en="m">米</span></span>
+              <button type="button" id="higher">+</button>
+            </div>
+            <div class="field field-walk">
+              <label for="walk" data-zh="步行" data-en="Walk">步行</label>
+              <select id="walk"></select>
+            </div>
+          </form>
+          <p id="place-note" class="place-note" role="status"></p>
+
+          <div id="banner" class="banner" hidden></div>
+          <ol id="bays" class="bays waiting" role="list" tabindex="-1">
+            <li class="bay"></li><li class="bay"></li><li class="bay"></li><li class="bay"></li>
+          </ol>
+          <div id="after" class="after"></div>
+          <noscript><p class="banner">這一頁要用 JavaScript 讀取官方數字。This page needs JavaScript to read the official numbers.</p></noscript>
+          <section id="look" class="look" aria-live="off" hidden></section>
+          <div class="say below">
+            <button type="button" data-say="0"></button>
+            <p data-zh="按一下，行程就排好。不用金鑰；有金鑰，AI 智能體聽你自己的話。" data-en="Press it and the stops are planned. No key needed. With a key, an AI agent takes your own words.">按一下，行程就排好。不用金鑰；有金鑰，AI 智能體聽你自己的話。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="trip" class="trip asphalt" aria-labelledby="trip-title">
+        <div class="wrap">
+          <div class="trip-grid">
+            <div class="trip-plan">
+              <h2 id="trip-title" class="big" data-zh="講一句，排好幾個站" data-en="One sentence, all your stops">講一句，排好幾個站</h2>
+              <div id="intro">
+                <p data-zh="寫去哪裏、幾點、車幾高、行得幾遠。中文、口語、英文都可以。" data-en="Write where, when, how high the van is and how far you walk. Chinese, Cantonese and English all work.">寫去哪裏、幾點、車幾高、行得幾遠。中文、口語、英文都可以。</p>
+                <form class="own" id="own" novalidate autocomplete="off">
+                  <label class="unseen" for="own-words" data-zh="你自己的一句" data-en="Your own sentence">你自己的一句</label>
+                  <input id="own-words" type="text" maxlength="1000" enterkeyhint="go">
+                  <button type="submit" class="button" data-zh="排好" data-en="Plan it">排好</button>
+                </form>
+                <div class="samples" id="samples"></div>
+                <p class="quiet" data-zh="例句是虛構的，車位數字是官方的。" data-en="The example sentences are invented. The parking numbers are official.">例句是虛構的，車位數字是官方的。</p>
+              </div>
+              <p id="heard" class="heard" role="status" tabindex="-1"></p>
+              <div id="plan"></div>
+            </div>
+            <div id="assistant" class="assistant concrete">
+              <h3 data-zh="智能體" data-en="Assistant">智能體</h3>
+              <p id="assistant-status" class="assistant-note" role="status">正在準備。</p>
+              <p class="assistant-note"><a href="talk.html" data-zh="沒有金鑰？先看語言模型怎樣作答：兩輪對話的紀錄" data-en="No key? See how language models answered: two rounds of recorded conversations (in Chinese)">沒有金鑰？先看語言模型怎樣作答：兩輪對話的紀錄</a></p>
+              <div id="agent-app">
+                <div data-ns-slot="header"></div>
+                <div class="assistant-panels">
+                  <div data-ns-slot="chat"></div>
+                  <div data-ns-slot="agents"></div>
+                </div>
+                <div data-ns-slot="settings"></div>
+              </div>
+              <details class="assistant-note">
+                <summary data-zh="AI 看到什麼，不能做什麼" data-en="What the AI sees, and what it cannot do">AI 看到什麼，不能做什麼</summary>
+                <ul id="limits-of-ai"></ul>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="kerb" aria-hidden="true"></div>
+
+      <section id="how" class="how concrete" aria-labelledby="how-title">
+        <div class="wrap" id="how-text"></div>
+      </section>
+    </main>
+
+    <footer class="foot asphalt">
+      <p class="wrap film-link"><a href="film.html" data-zh="示範影片" data-en="Film (Chinese captions)">示範影片</a> <a href="talk.html" data-zh="語言模型的對話紀錄" data-en="Recorded conversations of language models (in Chinese)">語言模型的對話紀錄</a></p>
+      <div class="wrap" id="foot"></div>
+    </footer>
+    <p id="live" class="unseen" role="status" aria-live="polite"></p>
+  </body>
+</html>

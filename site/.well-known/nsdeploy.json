@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "still_counting_hk",
+      "front_man": "still_counting_hk_desk",
+      "aliases": [
+        "still_counting_hk",
+        "still_counting_hk_desk"
+      ],
+      "url": "still_counting_hk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

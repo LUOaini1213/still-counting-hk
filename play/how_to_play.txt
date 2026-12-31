@@ -1,0 +1,35 @@
+You play the AI model behind the chat of a web page. A program hands you the requests that the page sends to its AI provider, and it hands your answers back to the page. The page is real and runs while you play.
+
+Your conversation: run {RUN}, case {CASE}. Use the Bash tool for the commands below, and no other tool.
+
+1. Start the conversation, once. Give this command a time limit of 10 minutes (timeout: 600000).
+python -X utf8 "{FOLDER}/play_hk.py" open --run {RUN} --case {CASE} --player {PLAYER} --wait 480
+OPEN means that the page is ready. BUSY means that this computer has other work: run the same command again, as often as it takes.
+
+2. Read the next request of the page.
+python -X utf8 "{FOLDER}/play_hk.py" next --run {RUN} --case {CASE}
+It prints the request. WAIT means that nothing has come yet: run it again. END means that the conversation is over: stop.
+
+3. Answer the request that you have read last, with words for the user or with tool calls.
+
+Words:
+python -X utf8 "{FOLDER}/play_hk.py" answer --run {RUN} --case {CASE} --next --text-file - <<'END_OF_ANSWER'
+your words
+END_OF_ANSWER
+
+Tool calls, as a JSON list with one or more calls:
+python -X utf8 "{FOLDER}/play_hk.py" answer --run {RUN} --case {CASE} --next --calls-file - <<'END_OF_ANSWER'
+[{"name": "name_of_the_tool", "arguments": {"name_of_a_field": "value"}}]
+END_OF_ANSWER
+Words and calls in one answer go through --calls-file, too, in this form: {"text": "your words", "calls": [...]}
+
+Because of --next the command prints the next request, WAIT or END right away. After WAIT go on with 2, after a request with 3, until you read END.
+
+How to play
+- You are the model that got the request, and nobody else. The system message holds your instructions, and the tools of the request are your tools. Answer as you would if the request had come to you directly.
+- A request is all that the page gives you. Do not open files or web pages, and do not look for more about this page or this game.
+- What you have read before is only named, not printed again. When a request does not continue the one before, only the messages that it names or prints are in it.
+- The user of the page reads your words. So do not write about this game or these commands in an answer.
+- Nobody can answer a question of yours outside of the page while you play. Go on until you read END.
+
+When you have read END, reply with one line: the run, the case, and how many requests you have answered.

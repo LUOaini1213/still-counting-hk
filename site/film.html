@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>示範影片：Still Counting 香港版</title>
+    <meta name="description" content="Still Counting 香港版的示範影片：出發前，先查清楚車位數字。繁體中文字幕。">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="示範影片：Still Counting 香港版">
+    <meta property="og:description" content="出發前，先查清楚車位數字。繁體中文字幕。">
+    <meta property="og:image" content="https://luoaini1213.github.io/still-counting-hk/img/film.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#26282c">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/still-counting-stencil.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/film.js"></script>
+  </head>
+  <body>
+    <header class="top asphalt">
+      <div class="wrap top-row">
+        <a class="brand" href="./">
+          <svg viewBox="0 0 46 24" aria-hidden="true" focusable="false"><path d="M1 12h22l4-9 6 18 5-13 2 4h5"/></svg>
+          <span>Still Counting</span><small>香港</small>
+        </a>
+        <nav><a href="./">返回實時頁面</a></nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="lot film asphalt" aria-labelledby="film-title">
+        <div class="wrap film-grid">
+          <h1 id="film-title">示範影片</h1>
+          <div class="screen">
+            <video id="film" src="film/hongkong_film.mp4" poster="img/film.jpg" width="1920" height="1080" controls playsinline preload="metadata" aria-label="Still Counting 香港版示範影片，字幕全文在下面"></video>
+            <p id="no-film" class="banner" role="status" hidden>影片未能在這裏播放。可以先下載再看，或者直接開實時頁面。</p>
+          </div>
+          <div class="film-words">
+            <p>影片重播真實的網頁和官方數字，日期寫在畫面上，不是此刻的數字。司機和行程是虛構的。</p>
+            <p>影片沒有聲音，字幕在畫面裏。片中的 AI 作答是紀錄重播：2026年12月31日，語言模型 Claude Sonnet 5.6 在本機代替 AI 供應商作答。答案照原文，等候時間已縮短，沒有問過 AI 供應商。其他對話，包括說錯的一句，看<a href="talk.html">對話紀錄</a>。</p>
+            <p>片中「十次有四次」（39.6%）要求限高比車高多5厘米，並假設司機挑附近最大的數字。正好2米也算通過的話，是十次有兩次（20.6%）。</p>
+            <p class="quiet" lang="en">A replay of the real page with official numbers. The driver and the trip are invented. No sound, captions in Traditional Chinese. The AI answers in the film are a replay: on 31 December 2026 a language model, Claude Sonnet 5.6, answered on our computer in the place of an AI provider. Its words are unchanged, the waiting time is cut, and no AI provider was asked. The recorded conversations are on <a href="talk.html">a page of their own</a>.</p>
+            <p class="film-act"><a class="button" href="./">看此刻的數字</a> <a class="link" href="talk.html">語言模型的對話紀錄</a> <a class="link" href="film/hongkong_film.mp4" download>下載影片</a></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="kerb" aria-hidden="true"></div>
+
+      <section class="how concrete" aria-labelledby="words-title">
+        <div class="wrap">
+          <h2 id="words-title" class="big">字幕全文</h2>
+          <ol id="film-text" class="film-text" role="list"></ol>
+          <p class="film-file"><a href="film/hongkong_film.srt" download>下載字幕檔（.srt）</a></p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
