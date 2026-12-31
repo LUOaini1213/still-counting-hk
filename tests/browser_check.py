@@ -78,7 +78,7 @@ def english():
         page.click('#lang')
         check('the whole page in English', text(page, '#question') == 'It says 31 free. Should you go?' and page.evaluate("document.documentElement.lang") == 'en-HK', text(page, '#question'))
         left = page.evaluate("[...document.body.innerText.matchAll(/[\\u4e00-\\u9fff]+/g)].map((one) => one[0])")
-        check('no Chinese is left but the button back and the Chinese example', set(left) <= {'繁體中文', '我架客貨車高兩米一', '兩點去銅鑼灣', '四點去九龍灣'}, left[:9])
+        check('no Chinese is left but the button back and the Chinese example', set(left) <= {'繁體中文', '我架客貨車高兩米一', '兩點去銅鑼灣', '四點去數碼港'}, left[:9])
         check('the bay says why', '104 readings since 10 November all say 31. Updated 14:32.' in text(page, '.bay.no'), text(page, '.bay.no'))
         page.reload()
         page.wait_for_selector('.bay.go')

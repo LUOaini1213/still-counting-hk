@@ -397,7 +397,7 @@ html:lang(zh) .stop .at { font-family: "Still Counting Stencil", var(--font-text
   .brand svg { width: 30px; height: 16px; }
   .brand small { font-size: 14px; }
   .top nav { gap: 13px; font-size: 15px; }
-  .top nav a[href="#how"] { display: none; }
+  .top nav a:is([href="#how"], [href="#trip"]) { display: none; } /* the yellow box leads to the sentence */
   #lang { padding: 4px 9px; font-size: 14px; }
   h1 { margin-top: 2px; }
   .moment { margin-top: 4px; font-size: 14px; }

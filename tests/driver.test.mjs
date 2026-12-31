@@ -177,6 +177,15 @@ test('words for the day are no places and change no time (fixed rules only)', as
 });
 
 test('what the checks do not hold is said above the plan (fixed rules only)', async () => {
+  // the limit of a car park is not the height of his van, and 九龍東 is not 九龍站
+  for (const [said, metres] of [['裕民坊限高2.0米，去唔去得？', 2.2], ['裕民坊限高兩米一，去唔去得', 2.2], ['clearance 2.0 m at Yue Man Square', 2.2], ['限高兩米三以上，去觀塘', 2.3], ['車高同限高都係2.1米，去觀塘', 2.1]]) {
+    const van = await testPage();
+    await sayByRules(van, '車高2.2米，去觀塘');
+    await sayByRules(van, said);
+    assert.equal(van.settings.carM, metres, said);
+  }
+  for (const said of ['三點去九龍東', '去東九龍', 'Kowloon East at 3 pm']) assert.match((await sayByRules(await testPage(), said)).reply, /範圍太大|too wide/, said);
+  for (const [said, wanted] of [['去九龍站', '九龍站'], ['去西九龍站', '香港西九龍站'], ['朝早九點去數碼港，十一點去中環', '11:00 中環站'], ['朝早九點去觀塘，三點去沙田', '15:00 沙田站']]) assert.ok((await sayByRules(await testPage(), said)).reply.includes(wanted), said);
   const said = (text) => besideTheChecks(text, false)({ otherVehicle: (name) => name, notCovered: 'not covered', otherDay: 'other day' });
   for (const [text, wanted] of [['5.5噸貨車去觀塘', ['5.5噸貨車']], ['電單車去觀塘', ['電單車']], ['輕型貨車，三點去觀塘', ['輕型貨車']], ['去觀塘，要傷殘車位', ['傷殘']], ['My truck to Kwun Tong at 3', ['truck']],
     ['我架客貨車高兩米，三點去觀塘', []], ['去葵涌貨櫃碼頭', []], ['客貨車去觀塘，要充電', ['not covered']], ['apm 停車場幾錢一個鐘？', ['not covered']], ['Kwun Tong at 3 pm, my van is 2 m high', []]]) assert.deepEqual(said(text), wanted, text);

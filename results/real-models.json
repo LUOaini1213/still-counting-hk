@@ -925,8 +925,8 @@
     "repaired": "nothing",
     "played_again_by_a_language_model": false,
     "conditions_or_rules_changed": false,
-    "changed_later": "On the same day only what no model reads: the page with the recorded conversations and the line on the front page that leads to it, and the page of the film.",
-    "changed_later_zh": "只改了模型讀不到的部分：對話紀錄頁、連到它的一行字、影片頁"
+    "changed_later": "On the same day only what no model reads: the page with the recorded conversations and the lines on the front page that lead to it, the page of the film, the fixed rules for a sentence without a key (site/js/say.js), three sentences of the explanation (site/js/how.js), and the Chinese words of the settings (site/runtime-words.js).",
+    "changed_later_zh": "只改了模型讀不到的部分：對話紀錄頁和連到它的字、影片頁、沒有金鑰時的固定規則、說明文字"
    },
    "note_zh": "這一輪的5個案例（h05由兩個模型各走一次，所以是6次對話）先寫好、先提交，然後才讓模型走；模型讀到的指示和動作說明，以及計算結果和核對數字的規則，與第三輪相同。寫案例的人讀過智能體的指示，並先用腳本在頁面走過一次，h05的句子以前也走過，所以不是盲測。每個案例只走一次。",
    "misses_zh": [

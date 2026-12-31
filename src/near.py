@@ -31,7 +31,7 @@ def verdict(code, i=c.LIVE, car=c.VAN_M):
 def near(lat, lon, i=c.LIVE, car=c.VAN_M):
     """Every car park of the feed within 400 m, the nearest one first."""
     return [{'code': code, 'name': c.CARS[code]['name_tc'], 'metres': round(d), 'number': c.number(code, i), 'or_more': c.number(code, i) is not None and c.is_cap(code, i),
-             'limit': c.CARS[code]['height'], 'verdict': verdict(code, i, car)} for d, code in c.neighbours([(lat, lon)])[0]]
+             'limit': c.CARS[code]['height'], 'verdict': verdict(code, i, car)} for d, code in c.neighbours([(lat, lon)], c.NEAR_M)[0]]
 
 
 def main():

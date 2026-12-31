@@ -6,8 +6,8 @@ import { DAY, minuteOfDay } from './time.js';
 
 /** Sentences to try. They are invented. What the page answers is worked out from the numbers of that moment. */
 export const SAMPLES = Object.freeze({
-  zh: ['我架客貨車高兩米，三點去觀塘，之後五點去沙田，唔想行多過五分鐘', '車高兩米三，朝早十點去威院，十二點去又一城，步行十分鐘內', 'My van is 2.1 m high. Causeway Bay at 2 pm, then Kowloon Bay at 4 pm.'],
-  en: ['My van is 2 m high. Kwun Tong at 3 pm, then Sha Tin at 5 pm. I can’t walk more than five minutes.', 'Height 2.3 m. Prince of Wales Hospital at 10 am, Festival Walk at noon, at most 10 minutes on foot.', '我架客貨車高兩米一，兩點去銅鑼灣，四點去九龍灣'],
+  zh: ['我架客貨車高兩米，三點去觀塘，之後五點去沙田，唔想行多過五分鐘', '車高兩米三，朝早十點去威院，十二點去又一城，步行十分鐘內', 'My van is 2.1 m high. Causeway Bay at 2 pm, then Cyberport at 4 pm.'],
+  en: ['My van is 2 m high. Kwun Tong at 3 pm, then Sha Tin at 5 pm. I can’t walk more than five minutes.', 'Height 2.3 m. Prince of Wales Hospital at 10 am, Festival Walk at noon, at most 10 minutes on foot.', '我架客貨車高兩米一，兩點去銅鑼灣，四點去數碼港'],
 });
 
 /**
@@ -44,6 +44,21 @@ const NOT_COVERED = /幾錢|幾多錢|几钱|多少錢|多少钱|收費|收费|�
 /** The sentence without the word for such a vehicle, which would look like a place without a name in the lists: 電單車三點去觀塘. */
 const withoutVehicle = (text) => text.replace(OTHER_VEHICLE, ' ');
 
+/** The height limit of a car park is no height of the van: 裕民坊限高2.0米，去唔去得？ 限高兩米三以上 is what he looks for, so it stays. js/read.js is as it was: it is also the check of the model. */
+const LIMIT = /(?<!(?:車高|车高|車身|车身)[^，。,;]{0,6})(?:限高|高限|高度限制|\b(?:height )?limit(?: (?:of|is))?|\bclearance(?: (?:of|is))?)[^\d零一二兩两三四，。,;]{0,6}(?:\d(?:\.\d+)?|[一二兩两三四])\s*(?:米|公尺|m\b|met(?:re|er)s?\b)(?![半零一二三四五六七八九\d]*\s*或?以上)(?:半|[零一二三四五六七八九\d]{1,2})?/gi;
+const withoutLimit = (text) => text.replace(LIMIT, ' ');
+/** 九龍東 is no station: without this the page would take 九龍站, on the other side of Kowloon. */
+const WIDE = /九[龍龙][東东西](?![站華华方洋貢贡頭头])|[東东]九[龍龙]|\b(?:East Kowloon|Kowloon East|West Kowloon(?! Station)|Kowloon West)\b/i;
+/** 朝早九點去…，十一點去…: the later hour is the morning, too. */
+function morning(text) {
+  let hour = 0; let out = ''; let last = 0;
+  for (const one of timesIn(text)) {
+    if (one.half === 'am' && one.hour < 12) hour = one.hour;
+    else if (one.half === null && one.hour < 12 && hour && one.hour > hour) { out += `${text.slice(last, one.from)}朝早`; last = one.from; hour = one.hour; } else hour = 0;
+  }
+  return out + text.slice(last);
+}
+
 /** What stands above the plan about such a sentence: [text for one language, ...]. */
 export function besideTheChecks(text, otherDay) {
   const even = text.normalize('NFKC');
@@ -74,7 +89,9 @@ export async function sayByRules(page, text) {
   if (!page.index.length) return answer(false, 'none', words.noLists);
   const { text: plain, otherDay } = plainDays(text, Math.floor(page.now() / DAY + 1 / 3 + 4) % 7); // 1 January 1970 was a Thursday, and Hong Kong is eight hours ahead
   const beside = besideTheChecks(text, otherDay);
-  const found = readSentence(withoutVehicle(plain), page.index, otherDay ? 7 * 60 : minuteOfDay(page.now())); // on another day nothing is over yet: 九點 is the morning, 六點 the evening
+  const wide = WIDE.exec(plain)?.[0];
+  if (wide) return answer(false, 'none', words.wideArea(wide));
+  const found = readSentence(morning(withoutLimit(withoutVehicle(plain))), page.index, otherDay ? 7 * 60 : minuteOfDay(page.now())); // on another day nothing is over yet: 九點 is the morning, 六點 the evening
   const { carM, unclear, walk, stops, more, left, alone } = found;
   missing = found.missing;
   // A height that nobody can read: no plan, because the next best number could be too low.

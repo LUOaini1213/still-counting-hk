@@ -22,7 +22,7 @@ const zh = {
   often: (f) => {
     const at = parseHk(f.at);
     return [
-      `${dateText(at, 'zh', 0)} ${clockText(at)}，我們在${n(f.places)}個隨機抽出的地點（學校位置），只挑400米內最大的數字：<strong>${n(f.biggest_fails)}個（${share(f.biggest_fails, f.places)}）通不過檢查</strong>，大多是因為限高（以2.00米高的客貨車計，要求多5厘米）。`,
+      `${dateText(at, 'zh', 0)} ${clockText(at)}，在隨機抽出的學校位置之中，${n(f.places)}個在400米內有數字。只挑最大的數字：<strong>${n(f.biggest_fails)}個（${share(f.biggest_fails, f.places)}）通不過檢查</strong>，大多是因為限高（以2.00米高的客貨車計，要求多5厘米）。`,
       `在香港，停住不動的數字不多：${n(f.still_of)}個大於0而不在上限的數字之中，有${n(f.still)}個。`,
       `我們用${n(f.days)}日的讀數試過這條規則：被說成停住不動的數字，一日後仍然一樣的有${n(f.still_same_next_day.count)}／${n(f.still_same_next_day.of)}次；會變動的數字只有${n(f.moving_same_next_day.count)}／${n(f.moving_same_next_day.of)}次。`,
     ];
@@ -49,7 +49,7 @@ const zh = {
   titles: { how: '怎樣查', green: '五項都通過，才會是綠色', often: '有多常見', unknown: '我們不知道的事', sources: '數據從哪裏來', privacy: '什麼會離開這一頁' },
   limits: [
     '沒有通過檢查的停車場，AI 不能選。',
-    'AI 不能改低車高，也不能加長步行距離。只有你自己寫的才算。',
+    'AI 不能自行改低車高。你在同一句寫了行多遠，AI 就不能加長。',
     '一次最多四個站。地點要在名單上，時間逐項檢查。',
     'AI 不能把任何東西送到其他網站，也不能替你按政府地址搜尋。',
     '答案裏的數字由程式碼再查一次。找不到來源的，會標出來。',
@@ -58,7 +58,7 @@ const zh = {
   foot: [
     `數據：運輸署、教育局、地政總署，經 ${link(TERMS, 'DATA.GOV.HK')} 提供，知識產權屬香港特別行政區政府及有關機構。站名：港鐵公司。`,
     '這是學生作品，與運輸署、任何營辦商或任何政府部門無關。例句中的司機和行程是虛構的。車位數字是官方的。黃叉和綠色由本頁加上。',
-    `程式碼授權：Apache-2.0。智能體執行環境來自 ${link('https://github.com/cognizant-ai-labs/agentic-web', 'Open Agentic Web kit')}（Apache-2.0）。部分程式碼和測試由 AI 編程工具協助完成。`,
+    `程式碼授權：Apache-2.0。智能體執行環境來自 ${link('https://github.com/cognizant-ai-labs/agentic-web', 'Open Agentic Web kit')}（Apache-2.0）。程式碼、測試和文字由 AI 編程工具輔助完成。`,
   ],
 };
 
@@ -73,7 +73,7 @@ const en = {
   often: (f) => {
     const at = parseHk(f.at);
     return [
-      `On ${dateText(at, 'en', 0)} at ${clockText(at)} we took only the biggest number within 400 m of each of ${n(f.places)} places, drawn at random from the positions of schools: <strong>${n(f.biggest_fails)} (${share(f.biggest_fails, f.places)}) did not pass</strong>, most of them because of the height limit (for a van of 2.00 m with 5 cm to spare).`,
+      `On ${dateText(at, 'en', 0)} at ${clockText(at)} ${n(f.places)} of the places drawn at random from the positions of schools had a number within 400 m. Taking only the biggest one, <strong>${n(f.biggest_fails)} (${share(f.biggest_fails, f.places)}) did not pass</strong>, most of them because of the height limit (for a van of 2.00 m with 5 cm to spare).`,
       `Few numbers in Hong Kong stand still: ${n(f.still)} of ${n(f.still_of)} numbers above 0 that are not at an upper limit.`,
       `We tried the rule on ${n(f.days)} days: of the numbers it called still, ${n(f.still_same_next_day.count)} of ${n(f.still_same_next_day.of)} were the same one day later. Of the moving ones, ${n(f.moving_same_next_day.count)} of ${n(f.moving_same_next_day.of)}.`,
     ];
@@ -100,7 +100,7 @@ const en = {
   titles: { how: 'How it checks', green: 'A bay turns green only when all five pass', often: 'How often it matters', unknown: 'What we do not know', sources: 'Where the data come from', privacy: 'What leaves this page' },
   limits: [
     'The AI cannot choose a car park that did not pass.',
-    'It cannot make your van lower or your walk longer. Only what you write yourself counts.',
+    'It cannot make your van lower by itself. If your sentence says how far you walk, it cannot make that longer.',
     'A plan has at most four stops. Places must be in the lists, and each time is checked.',
     'It cannot send anything to another website, and it cannot press the address lookup for you.',
     'Code looks up every number of its answer again and marks what it cannot trace.',
@@ -109,7 +109,7 @@ const en = {
   foot: [
     `Data: Transport Department, Education Bureau and Lands Department, provided through ${link(TERMS.replace('/tc/', '/en/'), 'DATA.GOV.HK')}. The intellectual property belongs to the Government of the Hong Kong Special Administrative Region and the organisations concerned. Names of the stations: MTR Corporation.`,
     'This is student work. It is not linked to the Transport Department, to any operator or to any government department. The drivers and trips in the example sentences are invented. The parking numbers are official. The yellow crosses and the green come from this page.',
-    `Licence of the code: Apache-2.0. The agent runtime comes from the ${link('https://github.com/cognizant-ai-labs/agentic-web', 'Open Agentic Web kit')} (Apache-2.0). AI coding tools helped with some of the code and the tests.`,
+    `Licence of the code: Apache-2.0. The agent runtime comes from the ${link('https://github.com/cognizant-ai-labs/agentic-web', 'Open Agentic Web kit')} (Apache-2.0). AI coding tools helped with the code, the tests and the texts.`,
   ],
 };
 

@@ -56,11 +56,17 @@ const WORDS = new Map(Object.entries({
   'Done — see your answer on the left.': '完成，請看答案。',
   'Agent graph & origins': '智能體和來源',
   'Execution log': '執行記錄',
+  'Free tier': '有免費用量',
+  'Billing may be required': '可能要付費',
+  'Custom / unsaved': '自訂，未儲存',
+  'In use: no key yet': '使用中：未有金鑰',
+  'Your browser sends your key directly to the Provider URL above.': '瀏覽器會把金鑰直接送到上面的供應商網址。',
   'You confirm actions that cannot be undone before they run. Other actions run right away.': '這些動作只改變這一頁的畫面，都可以改回來。',
 }));
 
 /** Texts with a number or a list in them. */
 const PATTERNS = [
+  [/^To start, connect an AI provider\. .*Connect with OpenRouter.*$/, () => '先連接一個 AI 供應商：在「⚙ AI 模型設定」按「用 OpenRouter 連接」；或者選一個供應商，在它的網站建立金鑰，貼到「API 金鑰」一欄，再按「儲存並開始」。金鑰存在這個瀏覽器。'],
   [/^(\d+) website actions connected$/, (found) => `已連接${found[1]}個頁面動作`],
   [/^Actions: (.*)\.$/, (found) => `動作：${found[1].replace(/, /g, '、')}。`],
   [/^● real LLM \((.*)\)$/, (found) => `● AI 模型：${found[1]}`],
